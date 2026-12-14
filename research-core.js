@@ -1,0 +1,8 @@
+'use strict';
+const ResearchCore=(()=>{
+const Q=typeof module==='object'?require('./quant-core'):QuantCore;
+function backtest(b,{fast=10,slow=30,fee=0}={}){Q.validate(b);if(!Number.isInteger(fast)||!Number.isInteger(slow)||fast<1||slow<=fast||!Number.isFinite(fee)||fee<0)throw Error('Paramètres invalides');let entry=null,trades=[];for(let i=slow;i<b.length;i++){let c=b.slice(0,i).map(x=>x.c),signal=Q.ema(c,fast)>Q.ema(c,slow);if(signal&&entry===null)entry=b[i].o;else if(!signal&&entry!==null){trades.push(b[i].o-entry-fee);entry=null;}}return {trades,open:entry!==null,...Q.stats(trades)};}
+function stress(trades,{runs=500,seed=42,capital=10000,limit=500}={}){if(!trades.length||!trades.every(Number.isFinite)||!Number.isInteger(runs)||runs<1||runs>5000||!Number.isFinite(capital)||capital<=0||!Number.isFinite(limit)||limit<=0)throw Error('Paramètres invalides');let state=seed>>>0,breaches=0,ends=[];for(let i=0;i<runs;i++){let e=capital,low=e;for(let j=0;j<trades.length;j++){state=(Math.imul(1664525,state)+1013904223)>>>0;e+=trades[Math.floor(state/4294967296*trades.length)];low=Math.min(low,e);}if(low<=capital-limit)breaches++;ends.push(e);}ends.sort((a,b)=>a-b);return {runs,breachRate:breaches/runs,p05:ends[Math.floor((runs-1)*.05)],median:ends[Math.floor((runs-1)*.5)]};}
+function oracle(b){Q.validate(b);let c=b.map(x=>x.c);if(c.length<51)return null;let trend=Math.sign(Q.ema(c,20)-Q.ema(c,50)),rsi=Q.rsi(c),momentum=Math.sign(c.at(-1)-c.at(-11));return {trend,rsi,momentum,conflict:trend!==0&&((momentum!==0&&momentum!==trend)||(trend>0&&rsi>=70)||(trend<0&&rsi<=30))};}
+return {backtest,stress,oracle};})();
+if(typeof module==='object')module.exports=ResearchCore;

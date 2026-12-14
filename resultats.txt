@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: EMA constante
+ok 1 - EMA constante
+  ---
+  duration_ms: 0.95096
+  type: 'test'
+  ...
+# Subtest: EMA historique insuffisant
+ok 2 - EMA historique insuffisant
+  ---
+  duration_ms: 0.112068
+  type: 'test'
+  ...
+# Subtest: RSI neutre
+ok 3 - RSI neutre
+  ---
+  duration_ms: 0.221743
+  type: 'test'
+  ...
+# Subtest: RSI hausse
+ok 4 - RSI hausse
+  ---
+  duration_ms: 0.12697
+  type: 'test'
+  ...
+# Subtest: Volume arrondi au pas inférieur
+ok 5 - Volume arrondi au pas inférieur
+  ---
+  duration_ms: 0.285539
+  type: 'test'
+  ...
+# Subtest: Stop invalide
+ok 6 - Stop invalide
+  ---
+  duration_ms: 0.231508
+  type: 'test'
+  ...
+# Subtest: Drawdown et séries
+ok 7 - Drawdown et séries
+  ---
+  duration_ms: 0.203576
+  type: 'test'
+  ...
+# Subtest: Replay sans futur
+ok 8 - Replay sans futur
+  ---
+  duration_ms: 0.270377
+  type: 'test'
+  ...
+# Subtest: backtest déterministe
+ok 9 - backtest déterministe
+  ---
+  duration_ms: 4.288046
+  type: 'test'
+  ...
+# Subtest: coûts appliqués à chaque clôture
+ok 10 - coûts appliqués à chaque clôture
+  ---
+  duration_ms: 0.944219
+  type: 'test'
+  ...
+# Subtest: historique court
+ok 11 - historique court
+  ---
+  duration_ms: 0.228934
+  type: 'test'
+  ...
+# Subtest: stress perte certaine
+ok 12 - stress perte certaine
+  ---
+  duration_ms: 0.296586
+  type: 'test'
+  ...
+# Subtest: stress gain certain
+ok 13 - stress gain certain
+  ---
+  duration_ms: 0.159991
+  type: 'test'
+  ...
+# Subtest: stress reproductible
+ok 14 - stress reproductible
+  ---
+  duration_ms: 0.427713
+  type: 'test'
+  ...
+# Subtest: oracle historique insuffisant
+ok 15 - oracle historique insuffisant
+  ---
+  duration_ms: 0.195844
+  type: 'test'
+  ...
+# Subtest: oracle tendance constante
+ok 16 - oracle tendance constante
+  ---
+  duration_ms: 0.530637
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 71.832123

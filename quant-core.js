@@ -1,0 +1,11 @@
+'use strict';
+const QuantCore=(()=>{
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+function validate(b){if(!Array.isArray(b)||!b.length)throw Error('Historique vide');let last=-Infinity;for(const x of b){const t=x.t instanceof Date?+x.t:x.t;if(![t,x.o,x.h,x.l,x.c,x.v].every(Number.isFinite)||t<=last||x.l<=0||x.h<Math.max(x.o,x.c)||x.l>Math.min(x.o,x.c)||x.v<0)throw Error('Bougie invalide');last=t;}return b;}
+function ema(a,n){if(!Number.isInteger(n)||n<1)throw Error('Période invalide');if(a.length<n)return null;return a.slice(n).reduce((s,x)=>s+(x-s)*2/(n+1),mean(a.slice(0,n)));}
+function rsi(a,n=14){if(a.length<=n)return null;let d=a.slice(1).map((x,i)=>x-a[i]),g=mean(d.slice(0,n).map(x=>Math.max(0,x))),l=mean(d.slice(0,n).map(x=>Math.max(0,-x)));for(const x of d.slice(n)){g=(g*(n-1)+Math.max(0,x))/n;l=(l*(n-1)+Math.max(0,-x))/n;}return g+l?100*g/(g+l):50;}
+function position({budget,entry,stop,target,side,contract,step,min,max,fees=0}){if(![budget,entry,stop,target,contract,step,min,max,fees].every(Number.isFinite)||Math.min(budget,fees)<0||Math.min(entry,stop,target,contract,step,min)<=0||max<min||!['long','short'].includes(side)||!(side==='long'?stop<entry&&target>entry:stop>entry&&target<entry))throw Error('Paramètres invalides');let unit=Math.abs(entry-stop)*contract+fees;let lots=Math.floor(Math.min(max,budget/unit)/step+1e-10)*step;if(lots<min)lots=0;return {lots,loss:lots*unit,gain:lots*(Math.abs(target-entry)*contract-fees)};}
+function stats(a){if(!a.every(Number.isFinite))throw Error('Résultats invalides');let equity=0,peak=0,drawdown=0,gross=0,loss=0,wins=0,streak=0,maxStreak=0;for(const x of a){equity+=x;peak=Math.max(peak,equity);drawdown=Math.max(drawdown,peak-equity);if(x>0){gross+=x;wins++;}if(x<0){loss-=x;maxStreak=Math.max(maxStreak,++streak);}else streak=0;}return {count:a.length,net:equity,expectancy:mean(a),winRate:a.length?wins/a.length:null,profitFactor:loss?gross/loss:null,drawdown,maxStreak};}
+function replay(b,index){validate(b);if(!Number.isInteger(index)||index<0||index>=b.length)throw Error('Index invalide');return b.slice(0,index+1);}
+return {validate,ema,rsi,position,stats,replay};})();
+if(typeof module!=='undefined')module.exports=QuantCore;

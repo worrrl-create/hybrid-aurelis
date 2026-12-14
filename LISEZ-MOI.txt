@@ -1,2 +1,26 @@
-HYBRID AURELIS V1.0 candidate — Deep Intelligence
-Publier les fichiers web à la racine GitHub Pages, sans private-server. Garder la même origine pour conserver le stockage local. Réglages > actualiser. Brain : activer simulation ou charger un instantané MT5 dans Réglages. 23 mesures sur la période sélectionnée dans Marchés au moment du chargement. Le graphique reste fictif, même après connexion. Les mesures Brain utilisent les bougies clôturées MT5 ou la série synthétique. Aucun ordre, aucune probabilité calibrée, aucune surveillance continue. Research et Journal restent manuels. Voir private-server/INSTALLATION.txt. Tests syntaxiques uniquement, Safari et MT5 non testés.
+HYBRID AURELIS 2.0 — édition locale, première intégration
+
+IPHONE : décompresser cette archive dans Fichiers. Dans GitHub, ouvrir
+worrrl-create/hybrid-aurelis, branche main, Add file > Upload files.
+Téléverser le CONTENU du dossier WEB à la racine du dépôt (pas le dossier WEB).
+Remplacer les anciens fichiers, valider le commit, attendre GitHub Pages.
+Ouvrir https://worrrl-create.github.io/hybrid-aurelis/?v=200 dans Safari.
+Actualiser. Ajouter à l'écran d'accueil si nécessaire.
+Ne pas supprimer les données Safari : les anciennes clés de tracés sont conservées.
+Faire une sauvegarde avant migration si possible.
+
+PC : dossier PC facultatif, ne pas publier sur GitHub. Passerelle existante
+MT5 en lecture seule, instantanés seulement. Windows + Python 3.12 + MT5 requis.
+Ne pas activer Tailscale ni connecter GFT sans autorisation de la prop firm.
+Renouveler tout mot de passe investisseur précédemment partagé. Aucun secret inclus.
+Le jeton est distinct du mot de passe MT5. Le serveur écoute uniquement en local.
+
+Fonctions : terminal hérité V1.2.1, Brain 34 mesures et Oracle, backtest EMA,
+Monte-Carlo sur résultats saisis, Guardian manuel, journal manuel, Radar synthétique,
+Playbook texte, export JSON non chiffré, verrouillage des tracés.
+Limites : pas de flux continu, pas d'alertes permanentes, pas de macro live,
+pas de modèle adaptatif, pas de restauration automatique, pas de stratégie builder
+avancé. Les prix de simulation ne représentent pas les instruments réels.
+Tests : 16 tests Node réussis, syntaxe JS et Python vérifiée. Le navigateur de test
+bloque les URL locales et fichiers : validation UI et Safari non effectuée.
+Aucun abonnement supplémentaire obligatoire pour les fonctions locales.

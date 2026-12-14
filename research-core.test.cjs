@@ -1,0 +1,10 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),r=require('../WEB/research-core');
+const bars=Array.from({length:100},(_,i)=>{let c=100+Math.sin(i/5)*10;return {t:i,o:c,h:c+1,l:c-1,c,v:1}});
+test('backtest déterministe',()=>a.deepEqual(r.backtest(bars),r.backtest(bars)));
+test('coûts appliqués à chaque clôture',()=>{let x=r.backtest(bars),y=r.backtest(bars,{fee:2});a.ok(x.count>0);a.ok(Math.abs(x.net-y.net-2*x.count)<1e-8)});
+test('historique court',()=>a.equal(r.backtest(bars.slice(0,10)).count,0));
+test('stress perte certaine',()=>a.equal(r.stress([-100],{limit:50}).breachRate,1));
+test('stress gain certain',()=>a.equal(r.stress([100],{limit:50}).breachRate,0));
+test('stress reproductible',()=>a.deepEqual(r.stress([10,-20]),r.stress([10,-20])));
+test('oracle historique insuffisant',()=>a.equal(r.oracle(bars.slice(0,10)),null));
+test('oracle tendance constante',()=>a.equal(r.oracle(bars.map(x=>({...x,o:100,c:100,h:101,l:99}))).conflict,false));
