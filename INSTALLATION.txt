@@ -1,0 +1,11 @@
+Windows avec MT5 ouvert et connecté. Ne jamais publier les secrets sur GitHub.
+PowerShell dans private-server :
+python -m pip install -r requirements.txt
+$env:AURELIS_TOKEN = (python -c "import secrets; print(secrets.token_urlsafe(32))")
+$env:AURELIS_TOKEN
+$env:AURELIS_ORIGIN = 'https://VOTRE-COMPTE.github.io'
+$env:AURELIS_SYMBOL = 'XAUUSD.x'
+python -m uvicorn server:app --host 127.0.0.1 --port 8765
+Dans un autre terminal, Tailscale installé et connecté : tailscale serve --bg 8765
+Ne pas utiliser Funnel. Restreindre les accès du tailnet. Sur iPhone activer Tailscale, saisir URL HTTPS .ts.net et jeton dans Réglages. Le navigateur peut bloquer l'accès réseau privé : tester Safari. Ne pas désactiver les protections navigateur.
+Le serveur ne fournit aucune route de passage d'ordre. Instantanés manuels uniquement. Volume de ticks. Le graphique existant reste synthétique et indépendant du Brain MT5. Les règles prop firm ne sont pas validées.
