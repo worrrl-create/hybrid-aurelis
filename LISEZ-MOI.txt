@@ -1,5 +1,7 @@
-HYBRID AURELIS V0.8 — Precision & Analytics
-Importer les fichiers décompressés à la racine du dépôt existant. Ne pas importer le ZIP seul.
-Marchés : Outils masque la barre; Sélection (flèche) permet de toucher une extrémité et de la déplacer. Loupe activable. Long/Short : entrée puis stop, TP fixe 2R. Profil : approximation du volume synthétique par clôture, VWAP journalier UTC. MACD : ligne 12/26 seulement. RSI Wilder et ATR14.
-Réglages : actualisation logicielle (réseau et service worker).
-Simulation uniquement. Aucun ordre réel, aucun accès MT5, aucune donnée confidentielle. Tests syntaxiques Node effectués, tests navigateur bloqués par environnement; Safari non testé. Navigation existante conservée. Pas de garantie de fluidité.
+HYBRID AURELIS V0.9 — Liquid Glass & Precision Pro
+Décompresser le ZIP et remplacer les neuf fichiers à la racine du dépôt GitHub Pages existant. Conserver le même dépôt et la même URL pour préserver le stockage local. Faire une sauvegarde avant remplacement.
+Nouveautés : style verre bleu électrique, boutons tactiles agrandis, réglages graphiques mémorisés, ajustement du point visé à 0,01 USD et une bougie, recentrage, gestion du cycle de vie du graphique.
+Marchés : choisir un outil, viser, ajuster avec les quatre boutons de précision, puis Valider point. Les tracés existants gardent leurs clés de stockage V0.7. Journal et Research inchangés.
+Réglages : Rechercher et actualiser après publication. Cache V0.9.
+Simulation uniquement. Aucun ordre réel, aucun accès MT5. Les périodes utilisent des séries fictives indépendantes. Les indicateurs et le ratio 2R existants sont conservés.
+Contrôles syntaxiques Node réussis pour les scripts externes et intégrés. Test Chromium bloqué par la politique de l'environnement. Safari iPhone et installation PWA à vérifier sur appareil réel.
