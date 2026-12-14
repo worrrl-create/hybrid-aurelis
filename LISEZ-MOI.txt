@@ -1,1 +1,5 @@
-AURELIS V0.7 — prototype public, simulation uniquement. Importer les fichiers à la racine du dépôt existant. Ne jamais saisir d'identifiants MT5 ni de données personnelles. Tracés, notes et résultats manuels stockés localement, pas de synchronisation. Replay synthétique. Calculateur indicatif hors frais. Connexion MT5, Face ID, alertes et contrôle réel non implémentés. Tests syntaxiques uniquement, Safari à vérifier.
+HYBRID AURELIS V0.8 — Precision & Analytics
+Importer les fichiers décompressés à la racine du dépôt existant. Ne pas importer le ZIP seul.
+Marchés : Outils masque la barre; Sélection (flèche) permet de toucher une extrémité et de la déplacer. Loupe activable. Long/Short : entrée puis stop, TP fixe 2R. Profil : approximation du volume synthétique par clôture, VWAP journalier UTC. MACD : ligne 12/26 seulement. RSI Wilder et ATR14.
+Réglages : actualisation logicielle (réseau et service worker).
+Simulation uniquement. Aucun ordre réel, aucun accès MT5, aucune donnée confidentielle. Tests syntaxiques Node effectués, tests navigateur bloqués par environnement; Safari non testé. Navigation existante conservée. Pas de garantie de fluidité.
