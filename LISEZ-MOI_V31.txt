@@ -1,0 +1,63 @@
+HYBRID AURELIS V3.1 — LIQUID GLASS WORKSPACE
+Edition de validation visuelle et fonctionnelle, en français.
+
+1. TESTER LE DESIGN SANS MT5 (RECOMMANDE)
+Extraire TOUT le ZIP dans un nouveau dossier, en conservant WEB et PC côte à côte.
+Dans PC, double-cliquer sur OUVRIR_VISUEL.bat. Une fenêtre noire reste ouverte.
+Le navigateur ouvre http://127.0.0.1:8766/ ; sinon saisir cette adresse manuellement.
+Aucun jeton, compte MT5, VPN, Tailscale ni nouvel abonnement requis.
+Ce serveur ne sert que les fichiers WEB et ne charge pas MetaTrader5.
+Ctrl+C dans la fenêtre noire pour l'arrêter.
+Le mode visuel utilise Python 3.12 déjà installé. Le fichier WEB/index.html peut aussi
+servir à consulter l'interface en simulation, mais le serveur visuel est recommandé
+pour les fenêtres intégrées et les comportements liés à l'origine web.
+
+2. UTILISER LE TERMINAL
+Accueil : composition en 6 panneaux, inspirée de la maquette validée.
+Sur PC : menu supérieur et barre latérale ; sur mobile : dock tactile.
+Chaque rubrique dispose de commandes Agrandir, Plein écran (si autorisé par le
+navigateur), et Détacher sur PC (nouvelle fenêtre/onglet selon le navigateur).
+Marchés > 1, 2, 4 graphiques ou Mixte. Les cadres contiennent le vrai moteur graphique.
+Changer la rubrique/l'actif dans chaque en-tête, permuter, agrandir/restaurer, détacher.
+Les unités de temps et préférences graphiques peuvent être différentes par cadre.
+La disposition est enregistrée localement. Les fenêtres sont en simulation indépendante ;
+elles ne reçoivent ni jeton ni données privées de la fenêtre principale.
+Déplacement entre moniteurs : déplacer manuellement la fenêtre détachée de son navigateur.
+
+3. GRAPHIQUE
+Agrandir pour le terminal immersif ; Indicateurs pour afficher/masquer les courbes.
+Regrouper ou séparer les oscillateurs ; glisser près de la séparation de chaque panneau
+pour ajuster sa hauteur. Le réglage global réinitialise les hauteurs spécifiques.
+Les oscillateurs superposés conservent leurs propres échelles ; pas d'axe unique commun.
+Épaule-tête-épaule : choisir l'outil puis poser 5 points de gauche à droite :
+  épaule gauche, creux gauche, tête, creux droit, épaule droite.
+Tracé manuel uniquement, pas de détection automatique ni de signal d'ordre.
+Sélectionner un tracé, puis Style du tracé : couleur, épaisseur, type de trait ;
+le remplissage est réglable pour les rectangles. Fibonacci conserve ses couleurs de niveaux.
+La précision des prix est adaptée aux symboles Forex usuels en simulation ;
+les décimales exactes du courtier ne sont pas encore transmises par la passerelle.
+Les graphiques affichent la dernière clôture disponible et un espace de projection.
+
+4. MT5 (PLUS TARD, SUR DEMO INDEPENDANTE)
+Arrêter une éventuelle ancienne passerelle utilisant le port 8765.
+Ouvrir MetaQuotes-Demo, puis PC/DEMARRER_AURELIS.bat et saisir le jeton privé habituel.
+Le jeton n'est pas affiché et n'est pas enregistré dans les fichiers.
+Ouvrir http://127.0.0.1:8765/ puis Réglages > Connexion MT5.
+Le serveur local est lié à 127.0.0.1 seulement. Aucun ordre possible.
+Les instantanés ne sont PAS un flux temps réel. Historique de trades et courbe réelle
+non fournis par la passerelle actuelle. Ne pas utiliser de compte GFT en l'absence
+ d'autorisation explicite. Pas d'accès distant à configurer pour ce test.
+
+5. LIMITES & VERIFICATIONS
+Les valeurs de simulation, les courbes et les prix synthétiques sont signalés.
+Les performances de journal R proviennent uniquement des saisies locales.
+Aucun flux d'actualités n'est connecté ; les cartes présentent des thèmes de recherche.
+Brain et Guardian calculent des mesures descriptives et des marges manuelles ;
+aucune probabilité de réussite calibrée ni protection automatique du compte.
+26 tests hérités réussis, contrôles syntaxiques JavaScript et Python.
+Contrôles UI Chromium : 7 pages, largeurs desktop/mobile simulées, dessin TA,
+4 cadres et TF indépendants. Les tests UI ont chargé le code et les ressources en
+mémoire dans Chromium (navigation HTTP bloquée par l'environnement de test).
+Pas de validation réelle sous Windows, Safari/iPhone, MT5 ou multi-moniteurs.
+Le rendu est une implémentation de la direction artistique, pas une copie pixel à pixel.
+Conserver l'ancienne version et faire une sauvegarde locale avant installation.

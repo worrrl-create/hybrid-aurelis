@@ -1,0 +1,22 @@
+home HYBRID AURELIS 6 1536 []
+page 1 sections 4 overflow 1536 []
+page 2 sections 6 overflow 1536 []
+page 3 sections 2 overflow 1536 []
+page 4 sections 6 overflow 1536 []
+page 6 sections 2 overflow 1536 []
+page 5 sections 2 overflow 1536 []
+frames 5 []
+visible windows 1
+restored 4
+expanded 1 []
+mobile {'w': 390, 'sw': 390} {'x': 8, 'y': 777, 'width': 374, 'height': 59}
+mobile market {'x': 23, 'y': 422.59375, 'width': 344, 'height': 413.546875} []
+canvas full {'x': 67, 'y': 255, 'width': 1458, 'height': 519}
+rect ['rect']
+marks [{'type': 'rect', 'points': 2}, {'type': 'trend', 'points': 2}, {'type': 'fib', 'points': 2}, {'type': 'headshoulders', 'points': 5}]
+style {'color': '#25e3e1', 'width': 3, 'dash': 'dash', 'opacity': 15}
+errors []
+iframe canvases [('about:blank', 0), ('about:srcdoc', 1), ('about:srcdoc', 1), ('about:srcdoc', 1), ('about:srcdoc', 1)]
+iframe assets [None, 'XAUUSD', 'EURUSD', 'NAS100', 'BTCUSD']
+tf first 60 tf second 15
+errors []
