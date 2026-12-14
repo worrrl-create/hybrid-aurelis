@@ -1,7 +1,2 @@
-HYBRID AURELIS V0.9 — Liquid Glass & Precision Pro
-Décompresser le ZIP et remplacer les neuf fichiers à la racine du dépôt GitHub Pages existant. Conserver le même dépôt et la même URL pour préserver le stockage local. Faire une sauvegarde avant remplacement.
-Nouveautés : style verre bleu électrique, boutons tactiles agrandis, réglages graphiques mémorisés, ajustement du point visé à 0,01 USD et une bougie, recentrage, gestion du cycle de vie du graphique.
-Marchés : choisir un outil, viser, ajuster avec les quatre boutons de précision, puis Valider point. Les tracés existants gardent leurs clés de stockage V0.7. Journal et Research inchangés.
-Réglages : Rechercher et actualiser après publication. Cache V0.9.
-Simulation uniquement. Aucun ordre réel, aucun accès MT5. Les périodes utilisent des séries fictives indépendantes. Les indicateurs et le ratio 2R existants sont conservés.
-Contrôles syntaxiques Node réussis pour les scripts externes et intégrés. Test Chromium bloqué par la politique de l'environnement. Safari iPhone et installation PWA à vérifier sur appareil réel.
+HYBRID AURELIS V1.0 candidate — Deep Intelligence
+Publier les fichiers web à la racine GitHub Pages, sans private-server. Garder la même origine pour conserver le stockage local. Réglages > actualiser. Brain : activer simulation ou charger un instantané MT5 dans Réglages. 23 mesures sur la période sélectionnée dans Marchés au moment du chargement. Le graphique reste fictif, même après connexion. Les mesures Brain utilisent les bougies clôturées MT5 ou la série synthétique. Aucun ordre, aucune probabilité calibrée, aucune surveillance continue. Research et Journal restent manuels. Voir private-server/INSTALLATION.txt. Tests syntaxiques uniquement, Safari et MT5 non testés.
