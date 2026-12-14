@@ -1,0 +1,1 @@
+V0.5 : onglet Marchés, données synthétiques uniquement. Aucun ordre ni accès MT5. Outils de dessin à deux touches, zoom par boutons, déplacement tactile en mode Déplacer. RSI moyenne simple sur 14 variations. Les tracés sont temporaires et effacés au changement de période. Héberger tous les fichiers ensemble via HTTPS. Test Safari à effectuer.
