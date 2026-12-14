@@ -24,3 +24,5 @@ avancé. Les prix de simulation ne représentent pas les instruments réels.
 Tests : 16 tests Node réussis, syntaxe JS et Python vérifiée. Le navigateur de test
 bloque les URL locales et fichiers : validation UI et Safari non effectuée.
 Aucun abonnement supplémentaire obligatoire pour les fonctions locales.
+
+V2.1 : Journal R, import CSV et replay analytique, restauration JSON filtrée, mémorisation Guardian. Tests navigateur iPhone et MT5 non réalisés.

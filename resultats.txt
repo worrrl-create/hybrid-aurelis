@@ -2,105 +2,153 @@ TAP version 13
 # Subtest: EMA constante
 ok 1 - EMA constante
   ---
-  duration_ms: 0.95096
+  duration_ms: 1.499628
   type: 'test'
   ...
 # Subtest: EMA historique insuffisant
 ok 2 - EMA historique insuffisant
   ---
-  duration_ms: 0.112068
+  duration_ms: 0.248824
   type: 'test'
   ...
 # Subtest: RSI neutre
 ok 3 - RSI neutre
   ---
-  duration_ms: 0.221743
+  duration_ms: 0.486001
   type: 'test'
   ...
 # Subtest: RSI hausse
 ok 4 - RSI hausse
   ---
-  duration_ms: 0.12697
+  duration_ms: 0.281023
   type: 'test'
   ...
 # Subtest: Volume arrondi au pas inférieur
 ok 5 - Volume arrondi au pas inférieur
   ---
-  duration_ms: 0.285539
+  duration_ms: 0.504039
   type: 'test'
   ...
 # Subtest: Stop invalide
 ok 6 - Stop invalide
   ---
-  duration_ms: 0.231508
+  duration_ms: 0.41844
   type: 'test'
   ...
 # Subtest: Drawdown et séries
 ok 7 - Drawdown et séries
   ---
-  duration_ms: 0.203576
+  duration_ms: 0.376757
   type: 'test'
   ...
 # Subtest: Replay sans futur
 ok 8 - Replay sans futur
   ---
-  duration_ms: 0.270377
+  duration_ms: 0.489997
   type: 'test'
   ...
 # Subtest: backtest déterministe
 ok 9 - backtest déterministe
   ---
-  duration_ms: 4.288046
+  duration_ms: 11.184525
   type: 'test'
   ...
 # Subtest: coûts appliqués à chaque clôture
 ok 10 - coûts appliqués à chaque clôture
   ---
-  duration_ms: 0.944219
+  duration_ms: 1.502743
   type: 'test'
   ...
 # Subtest: historique court
 ok 11 - historique court
   ---
-  duration_ms: 0.228934
+  duration_ms: 0.316216
   type: 'test'
   ...
 # Subtest: stress perte certaine
 ok 12 - stress perte certaine
   ---
-  duration_ms: 0.296586
+  duration_ms: 0.52471
   type: 'test'
   ...
 # Subtest: stress gain certain
 ok 13 - stress gain certain
   ---
-  duration_ms: 0.159991
+  duration_ms: 0.301654
   type: 'test'
   ...
 # Subtest: stress reproductible
 ok 14 - stress reproductible
   ---
-  duration_ms: 0.427713
+  duration_ms: 0.763449
   type: 'test'
   ...
 # Subtest: oracle historique insuffisant
 ok 15 - oracle historique insuffisant
   ---
-  duration_ms: 0.195844
+  duration_ms: 0.309085
   type: 'test'
   ...
 # Subtest: oracle tendance constante
 ok 16 - oracle tendance constante
   ---
-  duration_ms: 0.530637
+  duration_ms: 0.537429
   type: 'test'
   ...
-1..16
-# tests 16
+# Subtest: export exclut jetons et données live
+ok 17 - export exclut jetons et données live
+  ---
+  duration_ms: 2.179742
+  type: 'test'
+  ...
+# Subtest: restauration autorisée uniquement
+ok 18 - restauration autorisée uniquement
+  ---
+  duration_ms: 0.619833
+  type: 'test'
+  ...
+# Subtest: restauration invalide sans écriture
+ok 19 - restauration invalide sans écriture
+  ---
+  duration_ms: 0.493823
+  type: 'test'
+  ...
+# Subtest: CSV valide
+ok 20 - CSV valide
+  ---
+  duration_ms: 1.300638
+  type: 'test'
+  ...
+# Subtest: CSV doublon rejeté
+ok 21 - CSV doublon rejeté
+  ---
+  duration_ms: 0.312029
+  type: 'test'
+  ...
+# Subtest: CSV champ vide rejeté
+ok 22 - CSV champ vide rejeté
+  ---
+  duration_ms: 1.661602
+  type: 'test'
+  ...
+# Subtest: Guardian marge après risque
+ok 23 - Guardian marge après risque
+  ---
+  duration_ms: 0.440113
+  type: 'test'
+  ...
+# Subtest: Guardian risque négatif rejeté
+ok 24 - Guardian risque négatif rejeté
+  ---
+  duration_ms: 0.244368
+  type: 'test'
+  ...
+1..24
+# tests 24
 # suites 0
-# pass 16
+# pass 24
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 71.832123
+# duration_ms 109.614359
