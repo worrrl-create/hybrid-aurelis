@@ -1,0 +1,8 @@
+V2.2 — correctif local et projection graphique
+Arrêter l'ancien serveur Python (Ctrl+C), conserver MT5 ouvert sur un compte démo indépendant de GFT.
+Extraire toute l'archive dans un nouveau dossier. Lancer PC/DEMARRER_AURELIS.bat et saisir le jeton privé. Attendre Uvicorn running.
+Dans Edge, saisir http://127.0.0.1:8765/ (ne pas ouvrir index.html directement).
+Réglages > Passerelle privée MT5 : http://127.0.0.1:8765 et le même jeton, puis Charger MT5. Choisir le symbole exact du compte démo dans Marchés avant connexion si nécessaire.
+Graphique : marge de 12 bougies par défaut, glisser à gauche pour agrandir la zone de projection, jusqu'à 80 % de la fenêtre. Molette : zoom horizontal ; sur axe prix ou avec Maj : vertical. Les espaces futurs ne contiennent aucune donnée de marché.
+Tailscale et compte GFT : attendre autorisation explicite. Aucun ordre envoyé par la passerelle. Instantanés uniquement.
+Tests : 26 tests réussis, syntaxe JS et Python vérifiée. Interface réelle Windows/iPhone et MT5 non testés ici.

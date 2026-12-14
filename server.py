@@ -20,3 +20,10 @@ def snapshot(tf:int=15,symbol:str=SYMBOL,authorization:str=Header(default='')):
             if a is None or p is None or b is None or len(b)<60: raise HTTPException(503,'Incomplete data')
             return {'symbol':symbol,'symbols':[x.name for x in (mt5.symbols_get() or []) if x.visible],'account':{k:getattr(a,k) for k in ('balance','equity','margin_free','currency')},'positions':[{'symbol':x.symbol,'volume':x.volume,'profit':x.profit} for x in p],'bars':[dict(t=int(x['time']),o=float(x['open']),h=float(x['high']),l=float(x['low']),c=float(x['close']),v=int(x['tick_volume'])) for x in b]}
         finally: mt5.shutdown()
+
+# Local UI, same origin as authenticated API.
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+web = Path(__file__).resolve().parent.parent / "WEB"
+if web.is_dir():
+    app.mount("/", StaticFiles(directory=str(web), html=True), name="web")
