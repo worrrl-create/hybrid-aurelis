@@ -1,0 +1,50 @@
+/* V6 Aurora Glass — mobile presentation layer, no geometry or trading changes. */
+html[data-edition=mobile] body:not(.light){
+ --aurora-strength:1;--aurora-rim: .88;--aurora-glow:.23;
+ background:radial-gradient(ellipse at 2% 5%,#cd8c453b 0,transparent 28%),radial-gradient(ellipse at 105% 25%,#6b39a755 0,transparent 34%),radial-gradient(ellipse at -15% 54%,#00aa9050 0,transparent 43%),radial-gradient(ellipse at 105% 93%,#a15caa50 0,transparent 40%),linear-gradient(155deg,#071622,#061420 42%,#0b172a)!important;
+ background-attachment:fixed!important;
+}
+html[data-edition=mobile] body:not(.light)[data-glass6=soft]{--aurora-strength:.58;--aurora-rim:.55;--aurora-glow:.10}
+html[data-edition=mobile] body:not(.light)[data-glass6=immersive]{--aurora-strength:1.35;--aurora-rim:1;--aurora-glow:.36}
+/* Different glass pigments, shared optics. */
+html[data-edition=mobile] body:not(.light) :is(.m42card,.lgcard,.lgmodulecard,.v4card,.lgmodulehero,.lgsettingsbody section,.t41panel,.t41hero,.t41scenario,.lgmodules button,.m42shortcuts button,.v6card){
+ --pigment:72 210 235;--rim:183 239 255;--secondary:115 146 228;
+ border:1px solid transparent!important;border-radius:22px!important;
+ background:
+ radial-gradient(ellipse at 0% 0%,rgb(var(--rim)/calc(.52 * var(--aurora-strength))) 0%,rgb(var(--pigment)/calc(.13 * var(--aurora-strength))) 23%,transparent 54%) padding-box,
+ radial-gradient(ellipse at 99% 102%,rgb(var(--pigment)/calc(.36 * var(--aurora-strength))) 0%,transparent 64%) padding-box,
+ radial-gradient(ellipse at 95% -10%,rgb(var(--secondary)/calc(.25 * var(--aurora-strength))),transparent 53%) padding-box,
+ linear-gradient(150deg,#153443a6,#071a29e8 44%,#081923df 66%,#153443ad) padding-box,
+ linear-gradient(135deg,rgb(var(--rim)/var(--aurora-rim)) 0%,rgb(var(--pigment)/.45) 18%,#9fb5cf26 43%,rgb(var(--secondary)/.42) 67%,rgb(var(--pigment)/var(--aurora-rim)) 96%) border-box!important;
+ box-shadow:inset 0 1px 0 #f1ffff91,inset 0 -2px 6px rgb(var(--pigment)/calc(.42 * var(--aurora-strength))),inset 1px 0 2px #e4faff20,0 5px 16px #0007,0 0 14px rgb(var(--pigment)/var(--aurora-glow))!important;
+}
+html[data-edition=mobile] body:not(.light) :is(.m42account,.lgguardStatus,.guardian,.v6card.gold6,.m42shortcuts button:nth-child(3),.lgmodules button:nth-child(3n)){--pigment:246 184 90;--rim:255 233 182;--secondary:110 177 195}
+html[data-edition=mobile] body:not(.light) :is(.m42quote,.m42shortcuts button:nth-child(2),.lgmodules button:nth-child(3n+2)){--pigment:28 238 180;--rim:180 255 231;--secondary:57 175 222}
+html[data-edition=mobile] body:not(.light) :is(.m42brain,.t41hero,.t41panel,.v6card.violet6,.m42shortcuts button:nth-child(1),.lgmodules button:nth-child(3n+1)){--pigment:174 112 248;--rim:234 210 255;--secondary:76 204 226}
+html[data-edition=mobile] body:not(.light) :is(.m42glyph){background:radial-gradient(ellipse at 12% 0%,rgb(var(--rim,183 239 255)/.45),transparent 65%),linear-gradient(145deg,#244653,#0a1c2b 62%,rgb(var(--pigment,72 210 235)/.25))!important;border:1px solid rgb(var(--rim,183 239 255)/.5)!important;box-shadow:inset 0 1px 1px #fff8,0 0 10px rgb(var(--pigment,72 210 235)/.18)!important;color:rgb(var(--rim,183 239 255))!important}
+html[data-edition=mobile] body:not(.light) .m42shortcuts svg{color:rgb(var(--rim))!important;filter:drop-shadow(0 0 4px rgb(var(--pigment)/.5))}
+html[data-edition=mobile] body:not(.light) .m42quote .v4spark{filter:drop-shadow(0 2px 5px #33f9b870)}
+html[data-edition=mobile] body:not(.light) #lgtop{background:linear-gradient(115deg,#1d3c4b95,#081725d9 48%,#36295085)!important;border:0!important;border-bottom:1px solid #acd9e745!important;box-shadow:inset 0 -1px 0 #86e8f229,0 5px 16px #0004!important;backdrop-filter:blur(16px) saturate(145%)!important;-webkit-backdrop-filter:blur(16px) saturate(145%)!important}
+html[data-edition=mobile] body:not(.light) #nav{border:1px solid #bcf2fa70!important;background:radial-gradient(ellipse at 0 0,#63ced83c,transparent 60%),radial-gradient(ellipse at 100% 100%,#b07cf334,transparent 62%),linear-gradient(135deg,#203e4caa,#0b2031ed 55%,#332b47cc)!important;box-shadow:inset 0 1px 1px #f4ffff8c,inset 0 -1px 3px #8ce2f35c,0 5px 20px #0008!important;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+html[data-edition=mobile] body:not(.light) :is(#nav button[aria-current=true],#marketpanel button.on,#marketpanel button[aria-pressed=true]){background:radial-gradient(ellipse at 10% 0%,#d1fff5a8,transparent 38%),radial-gradient(ellipse at 95% 100%,#00dfae78,transparent 65%),linear-gradient(145deg,#23777c,#0b3b42 55%,#176557)!important;border:1px solid #b5fff0d9!important;box-shadow:inset 0 1px 2px #ffffffd0,inset 0 -2px 5px #44e6c6aa,0 0 11px #2cebc44d!important;color:#effffb!important}
+html[data-edition=mobile] body:not(.light) :is(#glassHeader5 button,.v6quick button,#marketpanel button,#marketpanel select){background:radial-gradient(ellipse at 5% 0%,#c2f5ff42,transparent 47%),linear-gradient(145deg,#29495cba,#102a3b 52%,#1c344b)!important;border:1px solid #a7dce878!important;box-shadow:inset 0 1px 1px #f0ffff82,inset 0 -1px 2px #74d9dc45,0 3px 7px #0005!important}
+/* Reassert the active layer above the generic button layer. */
+html[data-edition=mobile] body:not(.light) #marketpanel :is(button.on,button[aria-pressed=true]){background:radial-gradient(ellipse at 8% 0%,#e0fff39c,transparent 43%),linear-gradient(145deg,#218b80,#0e3946 65%,#177461)!important;border-color:#c3fff4!important;box-shadow:inset 0 1px 2px #ffffffbf,inset 0 -2px 4px #46e8b99c,0 0 9px #35dfbf55!important}
+html[data-edition=mobile] body:not(.light) #marketpanel{background:radial-gradient(ellipse at 0% 0%,#269e9d45,transparent 30%),radial-gradient(ellipse at 100% 100%,#9e62bc42,transparent 36%),linear-gradient(145deg,#172e41,#081724 55%,#16263d)!important;border-color:#a6e2e77a!important;box-shadow:inset 0 1px 1px #f0ffff99,inset 0 -1px 2px #6cdec477!important}
+html[data-edition=mobile] body:not(.light) #marketpanel .mrail{background:radial-gradient(ellipse at 0% 0%,#a9eff65c,transparent 38%),radial-gradient(ellipse at 100% 100%,#9e63e45c,transparent 55%),linear-gradient(145deg,#274d60,#0a2030 45%,#20263d)!important;border-color:#b6e5ef91!important;box-shadow:inset 0 1px 1px #f8ffffb3,inset 0 -2px 3px #b08dff75,0 0 10px #66d8ef22!important}
+html[data-edition=mobile] body:not(.light) #marketpanel #brainHud4{background:radial-gradient(ellipse at 0 0,#dfbcff60,transparent 55%),linear-gradient(145deg,#49376a,#0b2534 62%,#312247)!important;border-color:#d6b6ffab!important}
+html[data-edition=mobile] body:not(.light) #marketpanel #mreplay{background:radial-gradient(ellipse at 0 0,#ffdf994a,transparent 55%),linear-gradient(145deg,#594327,#132b39)!important;border-color:#f6cb8488!important;color:#ffe4b2!important}
+/* No filters or overlays on the canvas: preserve exact chart pixels and hit-testing. */
+html[data-edition=mobile] #marketpanel canvas{filter:none;touch-action:none}
+@media (prefers-reduced-motion:reduce){html[data-edition=mobile] body{scroll-behavior:auto!important}}
+/* The fixed mobile dock is a descendant of the header. Never make that header
+   a fixed-position containing block with backdrop-filter. */
+html[data-edition=mobile] body:not(.light) #lgtop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Crisp, concentrated rim lights keep the glass legible even at low brightness. */
+html[data-edition=mobile] body:not(.light) :is(.m42card,.lgcard,.lgmodulecard,.v4card,.lgmodulehero,.lgsettingsbody section,.t41panel,.t41hero,.t41scenario,.lgmodules button,.m42shortcuts button,.v6card){
+ box-shadow:inset 0 1px 1px rgb(var(--rim)/.72),inset 0 -2px 6px rgb(var(--pigment)/calc(.52 * var(--aurora-strength))),inset 1px 0 2px #e4faff20,0 5px 16px #0007,0 0 14px rgb(var(--pigment)/var(--aurora-glow))!important;
+}
+/* Small specular reflection at the illuminated corner; does not cover content. */
+html[data-edition=mobile] body:not(.light) :is(.m42card,.m42shortcuts button,.lgmodules button){position:relative;isolation:isolate}
+html[data-edition=mobile] body:not(.light) :is(.m42card,.m42shortcuts button,.lgmodules button)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 52% 7% at 19% 0%,rgb(var(--rim)/.85),transparent 90%),radial-gradient(ellipse 42% 6% at 84% 100%,rgb(var(--pigment)/.82),transparent 95%);opacity:calc(.85 * var(--aurora-strength))}
+html[data-edition=mobile] body:not(.light) #marketpanel .mworkspace{outline:1px solid #9edce64d;outline-offset:-1px;box-shadow:inset 0 1px 0 #e4ffff65,0 0 10px #50eac118}
