@@ -1,23 +1,9 @@
-HYBRID AURELIS V4.2 — LIQUID GLASS / IPHONE
+HYBRID AURELIS V6.0 — iPhone / version candidate
+1. Dans V5.1 : Plus > Sauvegarde, exporter tes analyses (chiffrement recommandé).
+2. Décompresser l'archive dans Fichiers. Sauvegarder l'ancien dépôt GitHub.
+3. Remplacer les fichiers WEB à la racine du dépôt, en incluant core6.js, pro6.js, pro6.css et sw.js. Ne pas déposer le ZIP lui-même.
+4. Ouvrir https://worrrl-create.github.io/hybrid-aurelis/ dans Safari. Vérifier l'en-tête V6.0. Ajouter à l'écran d'accueil pour une expérience PWA. Actualiser si nécessaire; ne pas effacer les données du site sans sauvegarde.
+5. Tester en simulation : Accueil > Focus; cloche > Alertes; Brain > Evolution; Guardian via Plus; Plus > Journal R; Système > intensité Crystal Glass; Marchés > tracés, loupe, positions longues/courtes et Alerte prix dans les commandes secondaires.
+6. Continuity : transfert chiffré manuel dans Plus > Sauvegarde. Aucun compte distant, aucun jeton MT5 dans les exports. La simulation est statique; les alertes ne surveillent que les nouveaux historiques chargés, sans push.
 
-1. Sauvegardez vos fichiers GitHub actuels et vos analyses (Plus > Sauvegarde).
-2. Décompressez l'archive dans Fichiers. Dans le dépôt GitHub Pages existant,
-   remplacez les fichiers à la racine par ceux de cette archive (index.html,
-   scripts, styles, manifeste, images et sw.js). Ne déposez pas le ZIP lui-même.
-3. Ouvrez votre site HTTPS dans Safari. Rechargez la page, vérifiez V4.2.
-   Si souhaité : Partager > Sur l'écran d'accueil.
-4. Accueil, Marchés, Trades, Brain et Plus sont dans le dock. Plus contient
-   Guardian et Système ainsi que les modules avancés.
-5. Marchés : un seul graphique. Palette verticale rétractable, glisser pour
-   déplacer, deux doigts pour zoomer, échelle des prix à droite, Recentrer
-   pour revenir à l'échelle automatique. ••• donne les commandes secondaires.
-6. Brain Tactical : Indicateurs > AURELIS · Intelligence > Brain Tactical.
-
-Édition WEB/PWA, pas une application native App Store. Aucun Python à installer
-sur iPhone. Les données de démonstration sont fictives. Les cotations MT5
-restent des instantanés locaux, pas un flux temps réel sur iPhone. La connexion
-PC/iPhone automatique n'est pas incluse ; export/import chiffré disponible.
-Pas de Face ID, de progression MT5 backtest ou d'optimisation live simulée
-comme si ces fonctions étaient réelles. Quant Lab reste un backtest local.
-Le compte GFT ne doit pas être raccordé ; passerelle PC limitée à MetaQuotes-Demo.
-Tests Chromium simulés : 390x844 et 844x390, zoom tactile émulé, pas Safari réel.
+V6 candidate, pas une version finale : les maquettes restent une cible visuelle, pas une reproduction au pixel près. Aucun accès MT5 à distance sur iPhone, pas de synchronisation automatique, pas de multi-comptes, pas de suivi push. Les calculs ne constituent pas une probabilité de réussite. 60 tests Node, 5 tests de passerelle simulée, nouveaux parcours Chromium portrait/paysage/PC; 50R, 100R et 1000R testés sur positions longues/courtes à prix valides, saisie et rechargement. Safari réel, service worker et MT5 réel à valider.

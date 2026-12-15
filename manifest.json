@@ -1,12 +1,12 @@
 {
-  "name": "HYBRID AURELIS V4.2 iPhone",
+  "name": "HYBRID AURELIS V6.0 iPhone",
   "short_name": "AURELIS",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#060f20",
-  "theme_color": "#060f20",
+  "background_color": "#061420",
+  "theme_color": "#061420",
   "icons": [
     {
       "src": "icon-192.png",
