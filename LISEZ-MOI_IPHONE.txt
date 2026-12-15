@@ -1,0 +1,23 @@
+HYBRID AURELIS V4.2 — LIQUID GLASS / IPHONE
+
+1. Sauvegardez vos fichiers GitHub actuels et vos analyses (Plus > Sauvegarde).
+2. Décompressez l'archive dans Fichiers. Dans le dépôt GitHub Pages existant,
+   remplacez les fichiers à la racine par ceux de cette archive (index.html,
+   scripts, styles, manifeste, images et sw.js). Ne déposez pas le ZIP lui-même.
+3. Ouvrez votre site HTTPS dans Safari. Rechargez la page, vérifiez V4.2.
+   Si souhaité : Partager > Sur l'écran d'accueil.
+4. Accueil, Marchés, Trades, Brain et Plus sont dans le dock. Plus contient
+   Guardian et Système ainsi que les modules avancés.
+5. Marchés : un seul graphique. Palette verticale rétractable, glisser pour
+   déplacer, deux doigts pour zoomer, échelle des prix à droite, Recentrer
+   pour revenir à l'échelle automatique. ••• donne les commandes secondaires.
+6. Brain Tactical : Indicateurs > AURELIS · Intelligence > Brain Tactical.
+
+Édition WEB/PWA, pas une application native App Store. Aucun Python à installer
+sur iPhone. Les données de démonstration sont fictives. Les cotations MT5
+restent des instantanés locaux, pas un flux temps réel sur iPhone. La connexion
+PC/iPhone automatique n'est pas incluse ; export/import chiffré disponible.
+Pas de Face ID, de progression MT5 backtest ou d'optimisation live simulée
+comme si ces fonctions étaient réelles. Quant Lab reste un backtest local.
+Le compte GFT ne doit pas être raccordé ; passerelle PC limitée à MetaQuotes-Demo.
+Tests Chromium simulés : 390x844 et 844x390, zoom tactile émulé, pas Safari réel.
