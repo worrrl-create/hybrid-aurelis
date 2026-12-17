@@ -1,0 +1,7 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const C=require('../WEB/core6.js');
+test('risk positive and negative margins',()=>{let r=C.risk({initial:10000,day:10000,equity:9850,daily:500,total:1000,open:100});assert.equal(r.dailyUsed,.3);assert.equal(r.afterRisk,250);assert.equal(C.risk({initial:10000,day:10000,equity:9400,daily:500,total:1000,open:0}).afterRisk,-100)});
+test('invalid risk rejected',()=>assert.throws(()=>C.risk({initial:0,day:1,equity:1,daily:1,total:1,open:0})));
+test('journal groups and profit factor',()=>{let x=C.journal([{r:2,setup:'A'},{r:-1,setup:'A'},{r:3,setup:'B'}]);assert.equal(x.pf,5);assert.equal(x.net,4);assert.equal(x.avgWin,2.5);assert.equal(x.groups[0].mean,.5);assert.equal(C.journal([]).winRate,null)});
+test('alert crosses only after cursor',()=>{const b=[{t:1,c:9},{t:2,c:11},{t:3,c:8},{t:4,c:12}],a={price:10,direction:'up',cursor:2,active:true};let r=C.scan(a,b);assert.equal(r.hit.t,4);assert.equal(r.alert.active,false);assert.equal(C.scan(r.alert,b).hit,null)});
+test('alert direction and stale data',()=>{let a={price:10,direction:'down',cursor:1,active:true};let b=[{t:1,c:8},{t:2,c:11}];assert.equal(C.scan(a,b).hit,null);assert.equal(C.scan({...a,cursor:2},b).alert.cursor,2)});
+test('evolution chronologically sorted and no synthetic events',()=>{let b=[{t:1},{t:2}];let r={events:[{i:0,type:'BOS',side:1}],zones:[{side:-1,id:'a',history:[{t:2,state:'invalid',reason:'test'}]}]};assert.deepEqual(C.evolution(r,b).map(e=>e.t),[2,1])});

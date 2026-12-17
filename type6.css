@@ -1,4 +1,71 @@
 /* AURELIS V6 Aurora — SF native edition (605). Native device fonts only. */
+html[data-edition=pc] {
+  --v4-font: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  --a6-display: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+}
+html[data-edition=pc] body {
+  font-size: 14px; font-weight: 400; letter-spacing: 0;
+  font-optical-sizing: auto;
+  font-family: var(--v4-font)!important;
+}
+html[data-edition=pc] :is(button,input,select,textarea,canvas) { font-family: var(--v4-font)!important; letter-spacing: 0; }
+html[data-edition=pc] :is(h1,h2,h3,h4,b,strong,button,select) { font-weight: 500; letter-spacing: 0; }
+html[data-edition=pc] :is(h1,h2,h3,.lgbrand b,.m42price strong,.m42numbers strong,.m42brain>strong,.v4scoreNumber,.quoteValue33 strong) { font-family: var(--a6-display)!important; }
+html[data-edition=pc] .lgbrand b { font-size: 14px; font-weight: 600; letter-spacing: .01em; }
+html[data-edition=pc] .lgbrand small { font-size: 11px; font-weight: 400; letter-spacing: 0; }
+html[data-edition=pc] .lgpagehead h1 { font-size: 28px!important; font-weight: 600; line-height: 1.16; letter-spacing: -.025em; }
+html[data-edition=pc] .lgpagehead p { font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: 0; }
+html[data-edition=pc] .m42heading h2 { font-size: 16px!important; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; }
+html[data-edition=pc] .m42heading small { font-size: 12px; font-weight: 400; letter-spacing: 0; }
+html[data-edition=pc] .m42heading>small { font-size: 11px; }
+html[data-edition=pc] .m42numbers strong { font-size: clamp(17px,5vw,23px); font-weight: 500; letter-spacing: -.015em; line-height: 1.2; }
+html[data-edition=pc] .m42numbers small,html[data-edition=pc] .m42brain>small { font-size: 12px; font-weight: 400; line-height: 1.3; }
+html[data-edition=pc] .m42price strong { font-size: clamp(22px,6.3vw,27px); font-weight: 500; letter-spacing: -.025em; line-height: 1.1; }
+html[data-edition=pc] .m42brain>strong { font-size: 21px; font-weight: 500; letter-spacing: -.015em; line-height: 1.2; }
+html[data-edition=pc] .m42shortcuts button { font-size: 13px; font-weight: 500; letter-spacing: 0; }
+html[data-edition=pc] .m42details,html[data-edition=pc] .m42card details { font-weight: 400; letter-spacing: 0; }
+html[data-edition=pc] #nav button { font-size: 11px; font-weight: 400; letter-spacing: 0; }
+html[data-edition=pc] #nav button[aria-current=true] { font-weight: 500; }
+html[data-edition=pc] :is(.v6card,.v4card,.lgcard,.lgsettingsbody,#v6dialog) h2 { font-weight: 500; letter-spacing: -.012em; }
+html[data-edition=pc] :is(.v6metrics b,.v6riskgrid b,.v4indicator strong,.lgmetric strong,.v4scoreNumber,.t41price,.quoteValue33 strong) { font-weight: 500!important; letter-spacing: -.015em; }
+html[data-edition=pc] :is(.v4brainHero h2,.v4brainHero strong,.t41hero h2,.quoteName33 b) { font-weight: 500; letter-spacing: -.015em; }
+html[data-edition=pc] #marketpanel :is(button,select) { font-weight: 500; letter-spacing: 0; }
+html[data-edition=pc] #marketpanel .mhead b { font-weight: 500; letter-spacing: 0; }
+html[data-edition=pc] :is(.m42numbers,.m42price,.lgmetric,.v6metrics,.v6riskgrid,.v4scoreNumber,.quoteValue33,#marketpanel) { font-variant-numeric: tabular-nums lining-nums; }
+html[data-edition=pc] input,html[data-edition=pc] textarea { font-size: max(16px,1em); }
+@media (max-width: 360px) {
+  html[data-edition=pc] .lgbrand b {font-size: 12px;}
+  html[data-edition=pc] .lgbrand small {font-size: 10px;}
+  html[data-edition=pc] .m42heading h2 {font-size: 15px!important;}
+}
+
+/* Explicitly apply the family to the chart, including canvas-generated text. */
+html[data-edition=pc] #marketpanel,
+html[data-edition=pc] #marketpanel canvas,
+html[data-edition=pc] #nav button {font-family:var(--v4-font)!important;}
+
+/* Unified iOS typography: same system family as approved watchlist, all pages.
+   No font file is bundled. iOS chooses its native SF optical sizes. */
+html[data-edition=pc] body :is(h1,h2,h3,h4,p,small,b,strong,span,label,button,input,select,textarea,summary,th,td,output,canvas){font-family:var(--v4-font)!important;}
+html[data-edition=pc] body { -webkit-text-size-adjust:100%; font-weight:400; }
+html[data-edition=pc] .lgpagehead h1 {font-weight:700;letter-spacing:-.025em;}
+html[data-edition=pc] :is(.m42heading h2,.v6card h2,.v4card h2,.lgcard h2,.t41hero h2,.v4brainHero h2,#v6dialog h2) {font-weight:650;letter-spacing:-.02em;}
+html[data-edition=pc] :is(.m42numbers strong,.m42price strong,.lgmetric strong,.v6metrics b,.v6riskgrid b,.v4indicator strong,.v4scoreNumber,.t41price,.quoteValue33 strong) {font-weight:650!important;letter-spacing:-.025em;font-variant-numeric:tabular-nums lining-nums;}
+html[data-edition=pc] .m42numbers strong {font-size:clamp(17px,5vw,23px);}
+html[data-edition=pc] .m42brain>strong {font-weight:600;letter-spacing:-.018em;}
+html[data-edition=pc] .lgbrand b {font-weight:700;letter-spacing:-.015em;}
+html[data-edition=pc] :is(.m42heading small,.m42numbers small,.lgpagehead p,.lgbrand small,.v6card small,.v4card small,.lgcard small) {font-weight:400;letter-spacing:0;}
+html[data-edition=pc] :is(button,select,summary) {font-weight:500;}
+html[data-edition=pc] #nav button {font-weight:500;}
+html[data-edition=pc] #nav button[aria-current=true] {font-weight:600;}
+
+/* Desktop: native Windows typography; preserve desktop sizes and navigation. */
+html[data-edition=pc]{--v4-font:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--a6-display:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;}
+html[data-edition=pc] .lgpagehead h1{font-size:clamp(22px,2vw,28px)!important;}
+html[data-edition=pc] #nav button{font-size:12px;}
+html[data-edition=pc] .lgbrand b{font-size:16px;}
+html[data-edition=pc] :is(input,textarea){font-size:14px;}
+/* AURELIS V6 Aurora — SF native edition (605). Native device fonts only. */
 html[data-edition=mobile] {
   --v4-font: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
   --a6-display: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;

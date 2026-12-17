@@ -10,7 +10,7 @@ if not (web / 'index.html').is_file():
 handler = partial(SimpleHTTPRequestHandler, directory=str(web))
 try:
     with ThreadingHTTPServer(('127.0.0.1', 8766), handler) as server:
-        print('AURELIS V3.1 - Apercu visuel uniquement (simulation)')
+        print('AURELIS V6.0 - Apercu visuel uniquement (simulation)')
         print('http://127.0.0.1:8766/ - Ctrl+C pour arreter')
         webbrowser.open('http://127.0.0.1:8766/')
         server.serve_forever()

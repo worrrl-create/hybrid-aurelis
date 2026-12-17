@@ -1,28 +1,33 @@
-HYBRID AURELIS 2.0 — édition locale, première intégration
+HYBRID AURELIS V6 — LIVE EXPERT · PC & IPHONE
+Mise à jour complète, sur la base de V6 Aurora SF.
 
-IPHONE : décompresser cette archive dans Fichiers. Dans GitHub, ouvrir
-worrrl-create/hybrid-aurelis, branche main, Add file > Upload files.
-Téléverser le CONTENU du dossier WEB à la racine du dépôt (pas le dossier WEB).
-Remplacer les anciens fichiers, valider le commit, attendre GitHub Pages.
-Ouvrir https://worrrl-create.github.io/hybrid-aurelis/?v=200 dans Safari.
-Actualiser. Ajouter à l'écran d'accueil si nécessaire.
-Ne pas supprimer les données Safari : les anciennes clés de tracés sont conservées.
-Faire une sauvegarde avant migration si possible.
+INSTALLATION PC / WINDOWS
+1. NE PAS fermer ni réinstaller tes installations MetaTrader 5. Laisser le bot Gold et ses optimisations intacts.
+2. Fermer uniquement l'ancienne console du serveur AURELIS si elle est ouverte (Ctrl+C). 
+3. Extraire cette archive intégralement dans un nouveau dossier. Conserver PC, WEB et les lanceurs ensemble.
+4. Vérifier que ton MT5 MetaQuotes-Demo dédié est déjà ouvert sur le compte voulu, dans C:\MT5_AURELIS\terminal64.exe.
+5. Double-cliquer sur DEMARRER_AURELIS.bat à la racine. Python 3.12 64 bits est nécessaire ; le lanceur installe les dépendances manquantes si Internet est disponible.
+6. Saisir le numéro de compte démo (pas le compte GFT). Le serveur refuse tout autre terminal, serveur, compte ou mode réel.
+7. Le jeton de session AURELIS de 64 caractères est généré et copié dans le presse-papiers. Ne partager ni le jeton ni une capture de celui-ci.
+8. Double-cliquer sur OUVRIR_AURELIS.bat (ou taper http://127.0.0.1:8765/ sans écraser ton presse-papiers).
+9. Système > Connexion MT5, coller le jeton, Connecter MT5. Si un ancien écran est affiché, Ctrl+F5.
+10. Marchés : choisir un symbole proposé dans le catalogue. Le compte doit fournir les ticks et l'historique pour cet actif.
 
-PC : dossier PC facultatif, ne pas publier sur GitHub. Passerelle existante
-MT5 en lecture seule, instantanés seulement. Windows + Python 3.12 + MT5 requis.
-Ne pas activer Tailscale ni connecter GFT sans autorisation de la prop firm.
-Renouveler tout mot de passe investisseur précédemment partagé. Aucun secret inclus.
-Le jeton est distinct du mot de passe MT5. Le serveur écoute uniquement en local.
+OUVRIR_APERCU.bat permet de regarder l'interface sans MT5 (simulation uniquement).
+Si Python, le terminal ou les dépendances manquent, le lanceur explique le blocage. Aucun login de trading n'est envoyé automatiquement.
 
-Fonctions : terminal hérité V1.2.1, Brain 34 mesures et Oracle, backtest EMA,
-Monte-Carlo sur résultats saisis, Guardian manuel, journal manuel, Radar synthétique,
-Playbook texte, export JSON non chiffré, verrouillage des tracés.
-Limites : pas de flux continu, pas d'alertes permanentes, pas de macro live,
-pas de modèle adaptatif, pas de restauration automatique, pas de stratégie builder
-avancé. Les prix de simulation ne représentent pas les instruments réels.
-Tests : 16 tests Node réussis, syntaxe JS et Python vérifiée. Le navigateur de test
-bloque les URL locales et fichiers : validation UI et Safari non effectuée.
-Aucun abonnement supplémentaire obligatoire pour les fonctions locales.
+IPHONE
+Voir IPHONE/INSTALLATION_IPHONE.txt. La même application, avec son interface mobile Aurora SF, est servie par le PC via un accès HTTPS privé Tailscale. Pas besoin d'une clé API MetaTrader, ni de compiler une app iOS.
+Le PC (ou un VPS Windows configuré de la même façon) doit rester allumé et connecté à MT5. Le VPS n'est pas fourni.
+Ne jamais ouvrir le port 8765 sur Internet, utiliser Funnel ou donner le jeton à une autre personne.
 
-V2.1 : Journal R, import CSV et replay analytique, restauration JSON filtrée, mémorisation Guardian. Tests navigateur iPhone et MT5 non réalisés.
+NOUVEAUTÉS
+- Live Engine : session MT5 persistante, contrôle du terminal et compte avant/après lecture, cotations sélectionnées échantillonnées avec cible de 300 ms (selon MT5, réseau et navigateur), contrôle d'âge sur horloge serveur, latence HTTP mesurée, reconnexion sur erreur transitoire, catalogue et sélection exacte de symboles. Actifs suivis : jusqu'à 20, cotations échantillonnées environ toutes les 2 secondes sur Accueil. Étiquette tick ancien / marché possiblement fermé : aucune simulation de prix. La bougie zéro est séparée des confirmations Brain.
+- Brain Vision : analyses confirmées sur les bougies clôturées, sweeps 20 barres, FVG, cassures de structure BOS/CHoCH après pivot confirmé, Order Blocks heuristiques (dernière bougie opposée avant cassure), M15/H1/H4, VWAP sur volume de ticks en UTC, profil de volume approximatif et Ichimoku, niveaux théoriques de scénario sans ordre. Animation Crystal Glass à l'activation des overlays. Aucun score n'est une probabilité ni une stratégie validée ; les règles de ton bot Gold ne sont pas incluses.
+- Guardian Live : équité, marge et positions du compte dédié, risque estimé jusqu'aux stops connus, alerte de risque incomplet si stop absent/calcul indisponible. Limites et référence quotidienne saisies par l'utilisateur selon les règles de son challenge. Profils supplémentaires manuels et indépendants. Aucun ordre réel, arrêt automatique du trading ni connexion GFT.
+- Continuity : dans Système sur chacun des deux appareils, connecter au même serveur puis "Synchroniser maintenant". Les changements locaux peuvent être envoyés automatiquement si l'option est activée. Lorsque des changements distants sont présents, les appliquer depuis Système ; l'app redémarre avec la nouvelle configuration. En cas de conflit, choix explicite local ou serveur. La synchro ne contient pas les jetons ni les flux bruts. Tracés, préférences, journal, playbook, alertes locales et profils (valeurs saisies) sont conservés dans le fichier de travail du serveur, sous %LOCALAPPDATA%\Aurelis\workspace. Restent aussi disponibles les exports manuels chiffrés dans Plus > Sauvegarde. Sauvegarder ce dossier si tu changes de PC ; ne jamais le publier. Les deux origines locales et HTTPS ont leurs propres stockages navigateur : Continuity permet de les rapprocher. Les alertes ne fonctionnent que dans l'application ouverte (pas de push en arrière-plan).
+
+REMARQUES
+Les données viennent du terminal MT5 réellement connecté et peuvent être anciennes ou absentes si le courtier ne cote pas ce symbole, si le marché est fermé ou si le réseau est interrompu. Cible 300 ms ≠ flux exhaustif tick-par-tick, aucune garantie de latence. L'interface ne tourne pas à des nanosecondes.
+Les calculs de risque ne tiennent pas compte des gaps, slippage, commissions, ni règles spécifiques non configurées.
+Le code et le serveur ont été testés sur des données MT5 simulées. Les tests de navigateur Chromium n'ont pas pu démarrer dans l'environnement de développement ; le rendu Safari iPhone et la connexion Windows/Tailscale réelle sont donc à valider sur ton matériel. Voir TESTS/RESULTATS.txt.

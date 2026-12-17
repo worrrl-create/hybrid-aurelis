@@ -1,0 +1,196 @@
+AURELIS V6 Live Expert — validation locale
+IMPORTANT : tests sur données simulées, aucune connexion à un vrai MT5, compte, Windows ou Tailscale.
+--- JavaScript: 9 suites, y compris runtime frontend PC et mobile en DOM simulé ---
+=== TESTS/core6.test.cjs
+✔ risk positive and negative margins (2.196134ms)
+✔ invalid risk rejected (0.330378ms)
+✔ journal groups and profit factor (0.312954ms)
+✔ alert crosses only after cursor (0.223847ms)
+✔ alert direction and stale data (0.156087ms)
+✔ evolution chronologically sorted and no synthetic events (1.602219ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14.479621
+=== TESTS/expert6.test.cjs
+✔ tick age uses server time, not device clock (0.961854ms)
+✔ sweep needs confirmed close and lookback (4.217789ms)
+✔ order block created at confirmed break and invalidated only by a later close (1.818235ms)
+✔ reject invalid candle and duplicate timestamp (0.437931ms)
+✔ sync merges independent changes and detects concurrent same key edits (4.937702ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27.164364
+=== TESTS/neural4.test.cjs
+✔ no score before 60 bars (9.990724ms)
+✔ flat series: all votes neutral, RSI 50, zero score (9.567776ms)
+✔ rising trend with no breakout counts neutral (22.306285ms)
+✔ falling trend with no breakout counts neutral (9.838566ms)
+✔ all three directional votes agree only on breakout (1.486239ms)
+✔ causal history invariant to future bars (13.603126ms)
+✔ missing volume is not division by zero (8.546109ms)
+✔ anchor survives moving live snapshot and preserves style (4.099848ms)
+✔ brush fractional anchors and future projection round trip (1.875254ms)
+✔ resample 15m to 1h only complete blocks (4.080711ms)
+✔ backtest next open, exact round-trip costs (6.26881ms)
+✔ backtest rejects missing warm-up and negative fees (0.339716ms)
+✔ falling market long/cash stays cash (0.309388ms)
+✔ backup includes drawings and prefs but excludes arbitrary credentials (1.835813ms)
+✔ restore validates before writes and rejects non-allowed keys (4.458534ms)
+✔ encrypted transfer round-trip and wrong password/tamper rejection (970.163961ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1103.253275
+=== TESTS/quant-core.test.cjs
+✔ EMA constante (1.406134ms)
+✔ EMA historique insuffisant (0.191957ms)
+✔ RSI neutre (2.089462ms)
+✔ RSI hausse (1.010028ms)
+✔ Volume arrondi au pas inférieur (0.500384ms)
+✔ Stop invalide (0.624464ms)
+✔ Drawdown et séries (0.596143ms)
+✔ Replay sans futur (0.844712ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20.747162
+=== TESTS/research-core.test.cjs
+✔ backtest déterministe (7.394626ms)
+✔ coûts appliqués à chaque clôture (3.546445ms)
+✔ historique court (0.393221ms)
+✔ stress perte certaine (0.759138ms)
+✔ stress gain certain (0.502462ms)
+✔ stress reproductible (1.11812ms)
+✔ oracle historique insuffisant (0.462835ms)
+✔ oracle tendance constante (1.601928ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24.57265
+=== TESTS/tactical41.test.cjs
+✔ no zone before third candle closes (3.389461ms)
+✔ touch and sweep require separate closed bars (0.558603ms)
+✔ confirmation follows known pivot, not future bars (0.332918ms)
+✔ invalidation takes precedence and freezes the old zone (0.405076ms)
+✔ sell side symmetrical (0.355068ms)
+✔ prefix invariance: event history and fixed prices are unchanged when future is appended (1.475237ms)
+✔ expired zone never revives (0.507694ms)
+✔ flat market does not fabricate a scenario (0.731282ms)
+✔ replay cache uses prefix, not later confirmations (0.578299ms)
+✔ reject malformed bars and invalid profile (0.599271ms)
+✔ priority cannot be an invalid zone; alternatives keep original prices (1.253213ms)
+✔ profile prototype keys rejected (0.10714ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38.054534
+=== TESTS/ui_contract6.test.cjs
+✔ all scripts load in original order on PC and iPhone; live connection and forming bar are separate (72.735192ms)
+✔ workspace formats and private sync excludes token and live server data (6.422659ms)
+✔ private sync transfers two workspaces and requests explicit conflict resolution (15.510183ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.461356
+=== TESTS/upgrade21.test.cjs
+✔ export exclut jetons et données live (4.077452ms)
+✔ restauration autorisée uniquement (1.451689ms)
+✔ restauration invalide sans écriture (0.623376ms)
+✔ CSV valide (3.400925ms)
+✔ CSV doublon rejeté (0.313106ms)
+✔ CSV champ vide rejeté (0.373903ms)
+✔ Guardian marge après risque (0.402322ms)
+✔ Guardian risque négatif rejeté (0.3523ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25.213021
+=== TESTS/viewport22.test.cjs
+✔ projection bornée et historique (1.947406ms)
+✔ projection ne révèle aucune bougie replay future (0.268034ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11.24138
+--- FastAPI / MetaTrader simulé ---
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_analysis (__main__.ExpertTests.test_analysis) ... ok
+test_auth (__main__.ExpertTests.test_auth) ... ok
+test_mid_read_account_switch (__main__.ExpertTests.test_mid_read_account_switch) ... ok
+test_pair_attempt_limit (__main__.ExpertTests.test_pair_attempt_limit) ... ok
+test_pair_single_use (__main__.ExpertTests.test_pair_single_use) ... ok
+test_risk_unknown (__main__.ExpertTests.test_risk_unknown) ... ok
+test_snapshot_and_quote_alias (__main__.ExpertTests.test_snapshot_and_quote_alias) ... ok
+test_switch_refused (__main__.ExpertTests.test_switch_refused) ... ok
+test_sync_conflict_and_no_credentials (__main__.ExpertTests.test_sync_conflict_and_no_credentials) ... ok
+test_watch_and_unavailable (__main__.ExpertTests.test_watch_and_unavailable) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.954s
+
+OK
+--- Lanceur et jeton ---
+test_clipboard_failure (__main__.LauncherTests.test_clipboard_failure) ... ok
+test_clipboard_stdin (__main__.LauncherTests.test_clipboard_stdin) ... ok
+test_login_retry (__main__.LauncherTests.test_login_retry) ... ok
+test_refused (__main__.LauncherTests.test_refused) ... ok
+test_start (__main__.LauncherTests.test_start) ... ok
+test_tokens (__main__.LauncherTests.test_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.039s
+
+OK
+Numero invalide : saisissez uniquement les chiffres du compte demo.
+Numero invalide : saisissez uniquement les chiffres du compte demo.
+Terminal exclusif : /workspace/scratch/6344d9d7edf9/work/tmpuofnbs24/terminal64.exe
+Terminal exclusif : /workspace/scratch/6344d9d7edf9/work/tmpk2iqn5nj/terminal64.exe
+OK : terminal dedie et compte MetaQuotes-Demo verifies. Lecture seule.
+Jeton de session genere automatiquement (64 caracteres).
+Jeton copie dans le presse-papiers. Ne copiez rien d autre avant de le coller dans AURELIS.
+Ouvrez http://127.0.0.1:8765/ dans votre navigateur (saisissez cette adresse sans la copier).
+Systeme > Connexion MT5 : collez le jeton, puis Connecter MT5.
+Pour associer un iPhone : lancer ACTIVER_IPHONE.bat et creer un code depuis AURELIS PC.
+--- Validation navigateur ---
+NON EXECUTEE : Chromium local absent (exécutable /usr/lib/chromium/chromium introuvable).
+Le scénario Playwright ui_expert6.py est fourni pour test ultérieur avec Chromium installé.
+Rendu Safari réel, Tailscale réel et données MT5 Windows : à tester sur le matériel cible.

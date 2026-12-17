@@ -1,0 +1,20 @@
+AURELIS V6 LIVE EXPERT — accès iPhone
+
+L'iPhone n'a pas besoin d'exécuter MetaTrader Python. Le serveur AURELIS tourne sur le PC ou le VPS Windows. Les deux appareils ouvrent la même application, adaptée automatiquement à l'écran.
+
+1. Démarrer AURELIS sur PC et connecter le compte MetaQuotes-Demo (voir LISEZ-MOI.txt).
+2. Installer Tailscale sur le PC et l'iPhone depuis les sources officielles :
+   https://tailscale.com/download
+3. Se connecter aux deux appareils avec ton compte Tailscale, dans le même réseau privé (tailnet). Autoriser uniquement tes appareils ; ne pas partager le tailnet avec des tiers.
+4. PC : double-cliquer sur ACTIVER_IPHONE.bat. Si Tailscale demande d'activer les certificats HTTPS et Serve, suivre ses instructions officielles puis relancer le script.
+   La commande utilisée est : tailscale serve --bg http://127.0.0.1:8765
+   Documentation : https://tailscale.com/docs/features/tailscale-serve
+   Ne pas utiliser Funnel. Ne pas rediriger le port 8765 sur ton routeur vers Internet.
+5. Copier l'adresse HTTPS PRIVÉE affichée par Tailscale Serve (elle finit par .ts.net) et l'ouvrir dans Safari iPhone. Le certificat HTTPS doit être valide.
+6. Dans Safari, Partager > Sur l'écran d'accueil si tu veux installer le raccourci PWA. Ouvrir ce raccourci pour les étapes suivantes.
+7. Dans AURELIS PC : Système > Connexion MT5 > Associer un iPhone. Un code de 8 chiffres valable 2 minutes s'affiche.
+8. Dans AURELIS iPhone : Plus > Système > Connexion MT5 > Code d’association. Saisir le code, puis Associer cet appareil. Le code est utilisable une seule fois (5 tentatives maximum). Sinon, générer un nouveau code depuis le PC.
+9. Marchés : choisir un instrument. Système > Continuity pour synchroniser avec le PC.
+10. Au redémarrage du serveur PC, le jeton expire ; associer de nouveau l'iPhone si nécessaire.
+
+Ne laissez pas le serveur AURELIS accessible au public. Cette version ne peut pas transmettre d'ordres ni se connecter au compte Gold réel. Lire la fraîcheur des ticks : le statut LIVE n'est pas une garantie de cotation continue si le marché est fermé.
