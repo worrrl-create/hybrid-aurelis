@@ -1,3 +1,12 @@
+AURELIS V6.2.3 · Brain et positions MT5
+Marchés — ouvrir Brain ou activer Tactical pour lancer les filaments. Les effets respectent la réduction des animations. Le balayage est décoratif.
+Les niveaux visibles des positions du symbole s'affichent hors replay. Les positions sont relues environ toutes les 3 secondes sur Marchés et Trades.
+Trades — Positions du compte MetaQuotes-Demo sélectionné. Historique — jusqu'à 100 exécutions sur 30 jours, y compris les clôtures partielles. Le net par exécution inclut profit, swap, commission et frais associés. Les frais séparés du courtier ne sont pas inclus. Statistiques reste lié au journal R.
+Lecture seule. Aucun passage d'ordre. Garder la console ouverte.
+
+V6.2.3 · Actualisation automatique PC et iPhone
+Lorsque Marchés est visible, la cotation est demandée toutes les 300 ms, une requête à la fois. La réception affichée utilise l’heure locale du dernier changement observé. Si le tick est ancien ou l’horloge décalée, le dernier cours reste visible sans validation LIVE.
+
 HYBRID AURELIS V6 — LIVE EXPERT · PC & IPHONE
 Mise à jour complète, sur la base de V6 Aurora SF.
 
@@ -8,9 +17,9 @@ INSTALLATION PC / WINDOWS
 4. Vérifier que ton MT5 habituel connecté à MetaQuotes-Demo est déjà ouvert sur le compte voulu, dans C:\Program Files\MetaTrader 5\terminal64.exe.
 5. Double-cliquer sur DEMARRER_AURELIS.bat à la racine. Python 3.12 64 bits est nécessaire ; le lanceur installe les dépendances manquantes si Internet est disponible.
 6. Saisir le numéro de compte démo (pas le compte GFT). Le serveur refuse tout autre terminal, serveur, compte ou mode réel.
-7. Le jeton de session AURELIS de 64 caractères est généré et copié dans le presse-papiers. Ne partager ni le jeton ni une capture de celui-ci.
-8. Double-cliquer sur OUVRIR_AURELIS.bat (ou taper http://127.0.0.1:8765/ sans écraser ton presse-papiers).
-9. Système > Connexion MT5, coller le jeton, Connecter MT5. Si un ancien écran est affiché, Ctrl+F5.
+7. Laisser la console ouverte. Edge ouvre une fenêtre sans barre d’adresse. Un code à usage unique valable 120 secondes connecte la session automatiquement.
+8. En secours seulement, si la console confirme la copie, saisir http://127.0.0.1:8765/ sans rien copier puis utiliser Ctrl+V dans Système > Connexion MT5. Garder le jeton secret.
+9. Vérifier le compte démo et l’âge du dernier tick avant de se fier aux cours.
 10. Marchés : choisir un symbole proposé dans le catalogue. Le compte doit fournir les ticks et l'historique pour cet actif.
 
 OUVRIR_APERCU.bat permet de regarder l'interface sans MT5 (simulation uniquement).

@@ -76,7 +76,18 @@ async function syncRun6(manual=false,choice=null){
  }catch(e){syncMessage6=e.message; if(e.status===409)syncPending6={conflicts:[]};}finally{syncBusy6=false;syncStatus6()}
 }
 setInterval(()=>{if(!document.hidden&&!replay&&idle6()&&Date.now()-lastSync6>6000)syncRun6()},2000);
-window.addEventListener('load',()=>{
+window.addEventListener('load',async()=>{
+ if(location.origin==='http://127.0.0.1:8765' && /^#pair=[0-9]{8}$/.test(location.hash)){
+  const code=location.hash.slice(6);
+  history.replaceState(null,'',location.pathname);
+  try{
+   const r=await fetch('/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code}),cache:'no-store'});
+   const x=await r.json();
+   if(!r.ok)throw Error(x.detail||'Code refusé');
+   await connect6(x.token);
+  }catch(e){alert('Connexion automatique impossible — '+e.message+' · Relancez le serveur AURELIS.')}
+  return;
+ }
  const token=storedSession6();
  if(token&&validOrigin6()){connect6(token).catch(()=>{})}
 });

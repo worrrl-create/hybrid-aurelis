@@ -22,7 +22,7 @@ connected = False
 catalog_cache = (0, [])
 watch_cache = {}
 FRAMES = {n:getattr(mt5,'TIMEFRAME_'+k) for n,k in [(1,'M1'),(5,'M5'),(15,'M15'),(30,'M30'),(60,'H1'),(240,'H4'),(1440,'D1')]}
-API = {'/snapshot','/quote','/catalog','/watch','/account','/analysis','/sync','/pair','/pair-code'}
+API = {'/deals','/version','/snapshot','/quote','/catalog','/watch','/account','/analysis','/sync','/pair','/pair-code'}
 STATE_DIR = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'Aurelis' / 'workspace'
 STATE = STATE_DIR / f'demo-{DEMO_LOGIN}.json'
 SYMBOL = re.compile(r'^[\w.#-]{1,32}$',re.ASCII)
@@ -37,6 +37,10 @@ async def no_cache(request:Request, call_next):
     if request.url.path in API:
         response.headers['Cache-Control']='no-store, private'
     return response
+
+@app.get('/version')
+def local_version():
+    return {'app':'AURELIS','version':'6.2.3'}
 
 def now_ms(): return int(time.time()*1000)
 
@@ -166,7 +170,7 @@ def account_data(a):
             except (AttributeError,RuntimeError,ValueError):pass
         if risk_at_stop is None:unknown+=1
         else:risk+=risk_at_stop
-        positions.append({'symbol':x.symbol,'volume':finite(x.volume),'profit':finite(x.profit),
+        positions.append({'ticket':str(getattr(x,'ticket','')),'symbol':x.symbol,'volume':finite(x.volume),'profit':finite(x.profit),
             'side':'BUY' if getattr(x,'type',None)==getattr(mt5,'POSITION_TYPE_BUY',0) else 'SELL',
             'sl':sl,'tp':finite(getattr(x,'tp',None)),'entry':finite(getattr(x,'price_open',None)),
             'current':current,'risk_to_stop':risk_at_stop})
@@ -205,6 +209,23 @@ def get_catalog(authorization:str=Header(default='')):
     auth(authorization)
     return checked_read(lambda a:{'catalog':catalog(True),'server_ms':now_ms(),'login':a.login})
 
+@app.get('/deals')
+def recent_deals(authorization:str=Header(default='')):
+    auth(authorization)
+    def read(a):
+        end=int(time.time())
+        rows=mt5.history_deals_get(end-30*86400,end)
+        if rows is None:raise HTTPException(503,'Historique MT5 indisponible')
+        trades=sorted((d for d in rows if d.type in (0,1)),key=lambda d:d.time_msc,reverse=True)
+        return {'total':len(trades),'currency':a.currency,'deals':[
+          {'ticket':str(d.ticket),'symbol':d.symbol,'ts':d.time_msc,
+           'side':'Achat' if d.type==0 else 'Vente',
+           'kind':{0:'Entrée',1:'Sortie',2:'Inversion',3:'Clôture par position opposée'}.get(d.entry,'Exécution'),
+           'price':finite(d.price),'volume':finite(d.volume),
+           'net':finite(d.profit+d.swap+d.commission+d.fee)}
+          for d in trades[:100]]}
+    return checked_read(read)
+
 @app.get('/account')
 def get_account(authorization:str=Header(default='')):
     auth(authorization)
@@ -230,7 +251,9 @@ def quote(tf:int=15,symbol:str='XAUUSD',authorization:str=Header(default='')):
         s=select(symbol);rows=rate_rows(s,tf,0,2)
         if len(rows)<2:raise HTTPException(422,'Deux bougies necessaires')
         tick=tick_data(s)
-        return {'symbol':s,'tf':tf,**tick,'closed_t':rows[-2]['t'],'closed_bar':rows[-2],
+        info=mt5.symbol_info(s)
+        use_bid=getattr(info,'chart_mode',None)==getattr(mt5,'SYMBOL_CHART_MODE_BID',0)
+        return {'symbol':s,'tf':tf,'use_bid':use_bid,**tick,'closed_t':rows[-2]['t'],'closed_bar':rows[-2],
             'bar':rows[-1],'server_ms':now_ms()}
     return checked_read(read)
 

@@ -27,7 +27,12 @@ test('all scripts load in original order on PC and iPhone; live connection and f
  assert.match(run('bridgeHTML()'),/Code d’association/);
  run('liveQuote6.tick_ms-=60000');
  assert.match(run('status6()'),/tick ancien/);
- assert.equal(run('displayPrice6(current4())'),data.at(-1).c);
+ assert.equal(run('displayPrice6(current4())'),3810);
+ assert.equal(run('freshLive6()'),null);
+ run('liveQuote6.tick_ms=liveQuote6.server_ms+3600000');
+ assert.match(run('status6()'),/horloge/);
+ assert.equal(run('freshLive6()'),null);
+ assert.equal(run('chartQuote6().bar.c'),3810);
  assert.equal(run("digitsExpert6('EURUSD.a')"),5);
  }
 });
@@ -55,4 +60,21 @@ test('private sync transfers two workspaces and requests explicit conflict resol
  assert.equal(phone.run("syncPending6.conflicts[0]"),'aurelis-journal');
  assert.equal(phone.run("JSON.parse(localStorage.getItem('aurelis-journal'))[0].title"),'iPhone modifié');
  await phone.run("syncRun6(true,'remote')");assert.equal(phone.run("JSON.parse(localStorage.getItem('aurelis-journal'))[0].title"),'PC modifié');
+});
+test('XAUUSD updates the forming bid without changing history or rebuilding the page',async()=>{
+ const {run,c}=start();let bid=3811,clock=0,stamp=Date.now();
+ c.barsTest=data;c.sessionTest={origin:'http://127.0.0.1:8765',token:'a'.repeat(64)};
+ run("page=5;demo=false;replay=false;session4=sessionTest;tf=liveTF=15;asset='XAUUSD';bridge={symbol:asset};liveBars=Expert6.bars(barsTest);let redraws=0;render=()=>redraws++");
+ c.fetch=async()=>({ok:true,json:async()=>({symbol:'XAUUSD',tf:15,bid,ask:bid+.1,use_bid:true,tick_ms:stamp+clock,server_ms:stamp,closed_t:data.at(-1).t,bar:{t:Math.floor((stamp+clock)/900000)*900,o:3808,h:3811,l:3807,c:3810,v:100}})});
+ for(const n of [3811,3812,3813]){bid=n;stamp+=10;await run('pollQuote6()');assert.equal(run('displayPrice6(current4())'),n);assert.equal(run('freshLive6().bar.h'),n)}
+ clock=3600000;bid=3814;await run('pollQuote6()');assert.equal(run('displayPrice6(current4())'),3814);assert.equal(run('freshLive6()'),null);
+ assert.equal(run('current4().at(-1).c'),data.at(-1).c);assert.equal(run('redraws'),0);
+});
+test('MT5 levels are scoped to active symbol and hidden after timeout',()=>{
+ const {run,c}=start();const labels=[];
+ c.ctx=new Proxy({measureText:()=>({width:20}),fillText:s=>labels.push(s)},{get:(o,k)=>o[k]||(()=>{})});
+ run("session4={};demo=false;asset='XAUUSD';liveAccount6={received:performance.now(),positions:[{symbol:'XAUUSD',volume:1,side:'BUY',entry:50,sl:25,tp:75},{symbol:'EURUSD',entry:100}]};const gTest={L:0,R:500,T:0,B:150,y:n=>n};levels623(ctx,gTest)");
+ assert.equal(labels.length,3);assert.match(labels[0],/Achat/);assert.match(labels[1],/SL/);assert.match(labels[2],/TP/);
+ run('liveAccount6.received-=11000;levels623(ctx,gTest)');assert.equal(labels.length,3);
+ assert.match(run("tradeRow623({symbol:'XAUUSD',ticket:'98',volume:1,entry:50,side:'SELL',profit:3},'USD')"),/Vente/);
 });

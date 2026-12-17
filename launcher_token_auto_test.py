@@ -21,17 +21,17 @@ class LauncherTests(unittest.TestCase):
     def test_login_retry(self):
         with patch('builtins.input',side_effect=['abc','0','12345']): self.assertEqual(launcher.read_login(),'12345')
     def run_main(self,refuse=False):
-        fake=types.ModuleType('server'); fake.app=object();fake.verify_demo=Mock(side_effect=HTTPException(403,'demo only') if refuse else None)
+        fake=types.ModuleType('server'); fake.app=object();fake.pair_code=Mock(return_value={'code':'01234567'});fake.verify_demo=Mock(side_effect=HTTPException(403,'demo only') if refuse else None)
         import uvicorn
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'terminal64.exe'; p.touch()
-            with patch.object(launcher,'TERMINAL',p), patch.object(launcher.socket,'socket') as sock, patch.object(launcher,'read_login',return_value='12345'), patch.object(launcher,'copy_token',return_value=True) as cp, patch.dict(sys.modules,{'server':fake}), patch.dict(os.environ,{},clear=False), patch.object(uvicorn,'run') as run:
+            with patch('threading.Thread') as thread, patch.object(launcher,'TERMINAL',p), patch.object(launcher.socket,'socket') as sock, patch.object(launcher,'read_login',return_value='12345'), patch.object(launcher,'copy_token',return_value=True) as cp, patch.dict(sys.modules,{'server':fake}), patch.dict(os.environ,{},clear=False), patch.object(uvicorn,'run') as run:
                 sock.return_value.__enter__.return_value.connect_ex.return_value=1
                 if refuse:
                     with self.assertRaises(SystemExit): launcher.main()
                     cp.assert_not_called();run.assert_not_called()
                 else:
-                    launcher.main();token=os.environ['AURELIS_TOKEN'];self.assertEqual(len(token),64);self.assertEqual(os.environ['AURELIS_DEMO_LOGIN'],'12345');cp.assert_called_once_with(token);run.assert_called_once_with(fake.app,host='127.0.0.1',port=8765,access_log=False)
+                    launcher.main();thread.assert_called_once_with(target=launcher.open_window,args=('01234567',),daemon=True);token=os.environ['AURELIS_TOKEN'];self.assertEqual(len(token),64);self.assertEqual(os.environ['AURELIS_DEMO_LOGIN'],'12345');cp.assert_called_once_with(token);run.assert_called_once_with(fake.app,host='127.0.0.1',port=8765,access_log=False)
     def test_start(self): self.run_main()
     def test_refused(self): self.run_main(True)
 if __name__=='__main__': unittest.main(verbosity=2)

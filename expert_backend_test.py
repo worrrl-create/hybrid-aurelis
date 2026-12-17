@@ -39,7 +39,7 @@ class Fake:
     def install(self):
         m.initialize_demo=lambda:None;m.connected=False;m.catalog_cache=(0,[]);m.watch_cache.clear()
         MT.shutdown=lambda:None;MT.terminal_info=lambda:N(path=str(m.TERMINAL.parent),connected=True);MT.account_info=self.account
-        MT.symbols_get=self.catalog;MT.symbol_select=lambda *a:True;MT.copy_rates_from_pos=self.bars;MT.symbol_info_tick=self.tick
+        MT.symbols_get=self.catalog;MT.symbol_select=lambda *a:True;MT.copy_rates_from_pos=self.bars;MT.symbol_info_tick=self.tick;MT.symbol_info=lambda s:N(chart_mode=0)
         MT.positions_get=lambda:[N(symbol='XAUUSD.x',type=0,volume=.1,price_current=3810.,price_open=3800.,sl=3800.,tp=3900.,profit=10.),N(symbol='EURUSD.a',type=1,volume=.1,price_current=1.1,price_open=1.2,sl=0,tp=1.,profit=20.)]
         MT.order_calc_profit=lambda side,s,v,p,sl:(sl-p)*10 if side==0 else (p-sl)*10
 
@@ -48,13 +48,28 @@ class ExpertTests(unittest.TestCase):
         self.fake=Fake();self.fake.install();self.tmp=tempfile.TemporaryDirectory(dir=ROOT);m.STATE_DIR=Path(self.tmp.name);m.STATE=m.STATE_DIR/'state.json';self.c=TestClient(m.app);self.h={'Authorization':'Bearer '+TOKEN}
     def tearDown(self):self.c.close();self.tmp.cleanup()
     def get(self,p):return self.c.get(p,headers=self.h)
+    def test_deals(self):
+        MT.history_deals_get=lambda start,end:[N(type=2),N(type=1,ticket=123,symbol='XAUUSD',time_msc=99,entry=1,price=3800,volume=.1,profit=10,swap=-1,commission=-2,fee=0)]
+        self.assertEqual(self.c.get('/deals').status_code,401)
+        r=self.get('/deals')
+        self.assertEqual(r.json()['total'],1)
+        self.assertEqual(r.json()['deals'][0]['net'],7)
+        self.assertIn('no-store',r.headers['cache-control'])
+        self.fake.account_mode=2
+        self.assertEqual(self.get('/deals').status_code,403)
+        
+    def test_local_version(self):
+        r=TestClient(m.app).get('/version')
+        self.assertEqual(r.json(),{'app':'AURELIS','version':'6.2.3'})
+        self.assertIn('no-store',r.headers['cache-control'])
+
     def test_auth(self):
         for p in ['/catalog','/account','/quote','/snapshot','/watch','/analysis','/sync']:
             self.assertEqual(self.c.get(p).status_code,401)
         self.assertEqual(self.c.post('/sync',json={}).status_code,401)
     def test_snapshot_and_quote_alias(self):
         x=self.get('/snapshot?symbol=XAUUSD').json();self.assertEqual(x['symbol'],'XAUUSD.x');self.assertEqual(len(x['bars']),360);self.assertEqual(x['forming']['t'],x['bars'][-1]['t']+900)
-        q=self.get('/quote?symbol=XAUUSD.x').json();self.assertEqual(q['closed_t'],x['bars'][-1]['t']);self.assertEqual(q['bar']['c'],3810.)
+        q=self.get('/quote?symbol=XAUUSD.x').json();self.assertTrue(q['use_bid']);self.assertEqual(q['closed_t'],x['bars'][-1]['t']);self.assertEqual(q['bar']['c'],3810.)
         self.fake.price=3814.25;self.assertEqual(self.get('/quote?symbol=XAUUSD.x').json()['bar']['c'],3814.25)
     def test_watch_and_unavailable(self):
         x=self.get('/watch?symbols=XAUUSD,EURUSD,DOESNOTEXIST').json()['quotes'];self.assertEqual(x[1]['symbol'],'EURUSD.a');self.assertEqual(x[1]['digits'],5);self.assertIn('error',x[2]);self.assertEqual(self.get('/snapshot?symbol=NO').status_code,404)

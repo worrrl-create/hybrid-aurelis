@@ -25,6 +25,26 @@ def read_login():
             return login
         print('Numero invalide : saisissez uniquement les chiffres du compte demo.')
 
+def open_window(code):
+    import time, webbrowser
+    url=f'http://127.0.0.1:{PORT}/#pair='+code
+    for _ in range(100):
+        try:
+            with socket.create_connection(('127.0.0.1',PORT),timeout=.3): break
+        except OSError: time.sleep(.1)
+    else:
+        print('Serveur indisponible.')
+        return
+    for key in ('ProgramFiles(x86)','ProgramFiles','LOCALAPPDATA'):
+        if not os.getenv(key): continue
+        exe=Path(os.environ[key])/'Microsoft/Edge/Application/msedge.exe'
+        if exe.is_file():
+            try:
+                subprocess.Popen([str(exe),'--app='+url])
+                return
+            except OSError: pass
+    webbrowser.open(url)
+
 def main():
     import uvicorn
     from fastapi import HTTPException
@@ -35,6 +55,7 @@ def main():
     with socket.socket() as test:
         if test.connect_ex(('127.0.0.1',PORT))==0:
             raise SystemExit('Port 8765 deja utilise. Arretez uniquement l ancien serveur AURELIS (Ctrl+C).')
+    print('AURELIS V6.2.3 - Demo Auto - affichage corrige')
     print('Terminal choisi : '+str(TERMINAL))
     login=read_login()
     token=new_token()
@@ -47,13 +68,13 @@ def main():
         raise SystemExit('Connexion refusee : '+str(e.detail))
     print('OK : terminal choisi et compte MetaQuotes-Demo verifies. Lecture seule.')
     print('Jeton de session genere automatiquement (64 caracteres).')
+    import threading
+    from server import pair_code
+    code=pair_code('Bearer '+token)['code']
+    print('Ouverture automatique AURELIS. Gardez cette console ouverte.')
     if copy_token(token):
-        print('Jeton copie dans le presse-papiers. Ne copiez rien d autre avant de le coller dans AURELIS.')
-    else:
-        print('Copie automatique indisponible. Copiez le jeton ci-dessous. Ne le partagez pas et ne photographiez pas la console.')
-        print(token)
-    print('Ouvrez http://127.0.0.1:8765/ dans votre navigateur (saisissez cette adresse sans la copier).')
-    print('Systeme > Connexion MT5 : collez le jeton, puis Connecter MT5.')
+        print('Secours uniquement : ouvrez http://127.0.0.1:8765/ puis Systeme > Connexion MT5 > Ctrl+V > Connecter MT5.')
+    threading.Thread(target=open_window,args=(code,),daemon=True).start()
     print('Pour associer un iPhone : lancer ACTIVER_IPHONE.bat et creer un code depuis AURELIS PC.')
     uvicorn.run(app,host='127.0.0.1',port=PORT,access_log=False)
 
