@@ -2,7 +2,7 @@
 import os, secrets, socket, subprocess
 from pathlib import Path
 
-TERMINAL = Path(r'C:\MT5_AURELIS\terminal64.exe')
+TERMINAL = Path(r'C:\Program Files\MetaTrader 5\terminal64.exe')
 PORT = 8765
 
 def new_token():
@@ -35,7 +35,7 @@ def main():
     with socket.socket() as test:
         if test.connect_ex(('127.0.0.1',PORT))==0:
             raise SystemExit('Port 8765 deja utilise. Arretez uniquement l ancien serveur AURELIS (Ctrl+C).')
-    print('Terminal exclusif : '+str(TERMINAL))
+    print('Terminal choisi : '+str(TERMINAL))
     login=read_login()
     token=new_token()
     os.environ['AURELIS_TOKEN']=token
@@ -45,7 +45,7 @@ def main():
         verify_demo()
     except HTTPException as e:
         raise SystemExit('Connexion refusee : '+str(e.detail))
-    print('OK : terminal dedie et compte MetaQuotes-Demo verifies. Lecture seule.')
+    print('OK : terminal choisi et compte MetaQuotes-Demo verifies. Lecture seule.')
     print('Jeton de session genere automatiquement (64 caracteres).')
     if copy_token(token):
         print('Jeton copie dans le presse-papiers. Ne copiez rien d autre avant de le coller dans AURELIS.')

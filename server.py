@@ -8,7 +8,7 @@ from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 import MetaTrader5 as mt5
 
-TERMINAL = Path(r'C:\MT5_AURELIS\terminal64.exe')
+TERMINAL = Path(r'C:\Program Files\MetaTrader 5\terminal64.exe')
 TOKEN = os.environ['AURELIS_TOKEN']
 DEMO_LOGIN = int(os.environ['AURELIS_DEMO_LOGIN'])
 if len(TOKEN) < 32 or DEMO_LOGIN <= 0:
@@ -62,7 +62,7 @@ def check_terminal():
 def initialize_demo():
     global connected
     if not TERMINAL.is_file():
-        raise HTTPException(503,'Executable demo introuvable dans C:\\MT5_AURELIS')
+        raise HTTPException(503,'Executable demo introuvable dans C:\\Program Files\\MetaTrader 5')
     if not connected:
         if not mt5.initialize(str(TERMINAL),timeout=10000,portable=False):
             raise HTTPException(503,'Connexion au terminal demo impossible')

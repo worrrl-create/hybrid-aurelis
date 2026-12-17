@@ -5,7 +5,7 @@ INSTALLATION PC / WINDOWS
 1. NE PAS fermer ni réinstaller tes installations MetaTrader 5. Laisser le bot Gold et ses optimisations intacts.
 2. Fermer uniquement l'ancienne console du serveur AURELIS si elle est ouverte (Ctrl+C). 
 3. Extraire cette archive intégralement dans un nouveau dossier. Conserver PC, WEB et les lanceurs ensemble.
-4. Vérifier que ton MT5 MetaQuotes-Demo dédié est déjà ouvert sur le compte voulu, dans C:\MT5_AURELIS\terminal64.exe.
+4. Vérifier que ton MT5 habituel connecté à MetaQuotes-Demo est déjà ouvert sur le compte voulu, dans C:\Program Files\MetaTrader 5\terminal64.exe.
 5. Double-cliquer sur DEMARRER_AURELIS.bat à la racine. Python 3.12 64 bits est nécessaire ; le lanceur installe les dépendances manquantes si Internet est disponible.
 6. Saisir le numéro de compte démo (pas le compte GFT). Le serveur refuse tout autre terminal, serveur, compte ou mode réel.
 7. Le jeton de session AURELIS de 64 caractères est généré et copié dans le presse-papiers. Ne partager ni le jeton ni une capture de celui-ci.
