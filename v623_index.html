@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>HYBRID AURELIS V6.2.3 — Aurora SF</title>
+  <link rel="manifest" href="./v623_manifest.json" />
+  <link rel="stylesheet" href="./v623_styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="glass topbar">
+      <div class="brand">
+        <h1>HYBRID AURELIS V6.2.3</h1>
+        <p id="sessionLine">Supervision MetaTrader 5 · Aurora SF Liquid Glass · GMT+1 (Paris)</p>
+      </div>
+      <div class="badges">
+        <span class="badge ro">LECTURE SEULE</span>
+        <span class="badge tz">GMT+1 PARIS</span>
+        <span class="badge" id="modeBadge">MODE LOCAL</span>
+      </div>
+    </header>
+
+    <section class="glass panel">
+      <div class="panel-head">
+        <h2>Authentification OTP & Connexion Serveur</h2>
+        <div class="auth-bar">
+          <input id="otpInput" maxlength="6" placeholder="OTP 6 chiffres" inputmode="numeric" />
+          <button class="pill active" id="otpBtn">Déverrouiller</button>
+          <span id="authStatus" class="badge">Démo locale active</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-kpi">
+      <div class="glass kpi"><div class="label">Symbole / Bid</div><div class="val" id="kpiBid">—</div><div class="sub" id="kpiSpread">Spread —</div></div>
+      <div class="glass kpi"><div class="label">Équité / Balance</div><div class="val" id="kpiEquity">—</div><div class="sub" id="kpiBalance">Balance —</div></div>
+      <div class="glass kpi"><div class="label">PnL Flottant</div><div class="val" id="kpiFloat">—</div><div class="sub" id="kpiDaily">Jour — / Cap -$140</div></div>
+      <div class="glass kpi"><div class="label">Drawdown HWM</div><div class="val" id="kpiDD">—</div><div class="sub" id="kpiDDLim">Limite $750 · Risque $30/trade</div></div>
+    </section>
+
+    <section class="grid-main">
+      <div class="glass panel">
+        <div class="panel-head">
+          <h2>XAUUSD.x · Chandeliers & VWAP / EMA</h2>
+          <div class="seg" id="tfButtons">
+            <button class="pill active" data-tf="M15">M15</button>
+            <button class="pill" data-tf="H1">H1</button>
+            <button class="pill" data-tf="H4">H4</button>
+          </div>
+        </div>
+        <canvas id="candleCanvas"></canvas>
+      </div>
+
+      <div class="glass panel">
+        <div class="panel-head">
+          <h2>Brain Vision · 6 Moteurs 3D</h2>
+          <div class="seg" id="brainButtons">
+            <button class="pill active" data-mode="ORBIT">ORBIT</button>
+            <button class="pill" data-mode="SURGE">SURGE</button>
+            <button class="pill" data-mode="STRATA">STRATA</button>
+            <button class="pill" data-mode="SWARM">SWARM</button>
+            <button class="pill" data-mode="RISK">RISK</button>
+            <button class="pill" data-mode="EXECUTION">EXEC</button>
+          </div>
+        </div>
+        <canvas id="brainCanvas"></canvas>
+      </div>
+    </section>
+
+    <section class="grid-main">
+      <div class="glass panel">
+        <div class="panel-head">
+          <h2>Monte Carlo (10 000 itérations)</h2>
+          <button class="pill active" id="runMcBtn">Relancer</button>
+        </div>
+        <canvas id="mcCanvas"></canvas>
+        <div id="mcStats" style="font-size:0.78rem;color:var(--muted);">—</div>
+      </div>
+
+      <div class="glass panel">
+        <div class="panel-head"><h2>Surface de Quart-Kelly (Prop Firm %)</h2></div>
+        <div id="kellyGrid" class="kelly-grid"></div>
+      </div>
+    </section>
+
+    <section class="glass panel">
+      <div class="panel-head"><h2>Registre Bots & Magic Numbers (GMT+1)</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Stratégie</th><th>Magic</th><th>TF</th><th>Risque</th><th>Session</th><th>Filtre News</th><th>État</th></tr></thead>
+          <tbody id="botsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="glass panel">
+      <div class="panel-head"><h2>Historique récent (lecture seule)</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Heure (GMT+1)</th><th>Ticket</th><th>Stratégie</th><th>Sens</th><th>Lot</th><th>PnL ($)</th></tr></thead>
+          <tbody id="histBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footer-note">HYBRID AURELIS V6.2.3 · Aucune fonction d'exécution d'ordre · Connexion privée recommandée via Tailscale Serve.</p>
+  </div>
+
+  <script src="./chart.js"></script>
+  <script src="./brain3d.js"></script>
+  <script src="./v623_app.js"></script>
+</body>
+</html>

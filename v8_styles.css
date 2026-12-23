@@ -1,0 +1,89 @@
+:root {
+  --obsidian: #04050b;
+  --deep: #0b1121;
+  --glass: rgba(255, 255, 255, 0.065);
+  --glass-hi: rgba(255, 255, 255, 0.16);
+  --text: #f5f8ff;
+  --muted: rgba(226, 234, 255, 0.64);
+  --cyan: #67e8f9;
+  --violet: #c084fc;
+  --emerald: #34d399;
+  --amber: #fcd34d;
+  --rose: #fb7185;
+  --r: 24px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(103, 232, 249, 0.22), transparent 44%),
+    radial-gradient(ellipse at 88% 12%, rgba(192, 132, 252, 0.20), transparent 42%),
+    radial-gradient(ellipse at 50% 100%, rgba(52, 211, 153, 0.12), transparent 45%),
+    linear-gradient(155deg, var(--obsidian), var(--deep));
+  color: var(--text);
+  min-height: 100vh;
+  padding: env(safe-area-inset-top, 18px) 18px env(safe-area-inset-bottom, 26px);
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-hi);
+  border-radius: var(--r);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+header { padding: 18px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+header h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.03em; }
+header p { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+button.pill, span.chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+}
+button.pill { cursor: pointer; transition: 0.2s ease; color: var(--muted); }
+button.pill:hover { color: var(--text); background: rgba(255, 255, 255, 0.14); }
+button.pill.active { color: #041016; background: linear-gradient(120deg, var(--cyan), var(--violet)); border-color: transparent; }
+span.chip.ro { color: var(--emerald); border-color: rgba(52, 211, 153, 0.45); }
+span.chip.tz { color: var(--cyan); border-color: rgba(103, 232, 249, 0.45); }
+
+.asset-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.asset-card { padding: 18px 20px; cursor: pointer; transition: transform 0.2s ease; }
+.asset-card:hover { transform: translateY(-2px); }
+.asset-card.selected { border-color: rgba(103, 232, 249, 0.65); }
+.asset-sym { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.asset-price { font-size: 1.55rem; font-weight: 700; margin-top: 6px; }
+.asset-meta { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+.grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+@media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.panel { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.panel-head h2 { font-size: 0.96rem; font-weight: 600; }
+
+canvas#v8BrainCanvas { width: 100%; height: 290px; border-radius: 18px; background: rgba(3, 5, 12, 0.6); display: block; }
+
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+.mod-box { padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.1); }
+.mod-box .k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
+.mod-box .v { font-size: 0.88rem; font-weight: 600; margin-top: 4px; }
+.mod-box .d { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.pass { color: var(--emerald); font-weight: 700; }
+.wait { color: var(--amber); font-weight: 600; }
+footer { text-align: center; color: var(--muted); font-size: 0.74rem; padding: 6px 0 18px; }

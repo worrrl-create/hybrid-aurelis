@@ -1,0 +1,9 @@
+{
+  "name": "HYBRID AURELIS V8 Liquid Glass",
+  "short_name": "AURELIS V8",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04050a",
+  "theme_color": "#090e1a",
+  "lang": "fr"
+}

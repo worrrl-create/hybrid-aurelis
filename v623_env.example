@@ -1,0 +1,13 @@
+# HYBRID AURELIS V6.2.3 — Configuration (NE JAMAIS COMMITTER .env)
+AURELIS_HOST=127.0.0.1
+AURELIS_PORT=8799
+AURELIS_TIMEZONE=Europe/Paris
+AURELIS_READ_ONLY=true
+# Mode simulation automatique sur macOS/Linux ou si MetaTrader5 n'est pas installé
+AURELIS_SIM_MODE=auto
+# Code OTP initial optionnel (sinon généré dynamiquement à chaque démarrage)
+AURELIS_OTP_TTL_SECONDS=300
+AURELIS_SESSION_TTL_SECONDS=43200
+# Chemin terminal MT5 sous Windows uniquement (laisser vide pour auto-détection)
+MT5_TERMINAL_PATH=
+AURELIS_DEFAULT_SYMBOL=XAUUSD.x

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>HYBRID AURELIS V8 — Liquid Glass</title>
+  <link rel="manifest" href="./v8_manifest.json" />
+  <link rel="stylesheet" href="./v8_styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="glass">
+      <div>
+        <h1>HYBRID AURELIS V8 · Liquid Glass</h1>
+        <p id="tzLine">Labo de recherche autonome · XAUUSD / NAS100 / BTCUSD · GMT+1 (Europe/Paris)</p>
+      </div>
+      <div class="pills">
+        <span class="chip ro">BRIDGE READ-ONLY :8765</span>
+        <span class="chip tz">GMT+1 PARIS</span>
+      </div>
+    </header>
+
+    <section class="asset-row" id="assetRow"></section>
+
+    <section class="grid-2">
+      <div class="glass panel">
+        <div class="panel-head">
+          <h2>6 Scènes Interactives 3D</h2>
+          <div class="pills" id="sceneButtons">
+            <button class="pill active" data-scene="AURORA_SPHERE">1</button>
+            <button class="pill" data-scene="NEURAL_LATTICE">2</button>
+            <button class="pill" data-scene="LIQUID_WAVE">3</button>
+            <button class="pill" data-scene="VOL_TORNADO">4</button>
+            <button class="pill" data-scene="RISK_SHIELD">5</button>
+            <button class="pill" data-scene="QUANT_HELIX">6</button>
+          </div>
+        </div>
+        <canvas id="v8BrainCanvas"></canvas>
+      </div>
+
+      <div class="glass panel">
+        <div class="panel-head"><h2>7 Contrats IA Modulaires</h2></div>
+        <div class="module-grid" id="moduleGrid"></div>
+      </div>
+    </section>
+
+    <section class="glass panel">
+      <div class="panel-head"><h2>Performance Supervisor · Benchmarks V25–V28</h2></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Benchmark</th><th>Win Rate</th><th>Profit Factor</th><th>Max DD</th><th>Sharpe</th><th>Statut</th></tr></thead>
+          <tbody id="benchBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>HYBRID AURELIS V8 Liquid Glass · Aucune exécution d'ordre · Compatible macOS / iPhone Safari & Tailscale.</footer>
+  </div>
+  <script src="./brain_webgl.js"></script>
+  <script src="./v8_app.js"></script>
+</body>
+</html>
