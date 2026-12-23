@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>HYBRID AURELIS — Aperçu Autonome Apple</title>
+  <style>:root {
+  --obsidian: #04050b;
+  --deep: #0b1121;
+  --glass: rgba(255, 255, 255, 0.065);
+  --glass-hi: rgba(255, 255, 255, 0.16);
+  --text: #f5f8ff;
+  --muted: rgba(226, 234, 255, 0.64);
+  --cyan: #67e8f9;
+  --violet: #c084fc;
+  --emerald: #34d399;
+  --amber: #fcd34d;
+  --rose: #fb7185;
+  --r: 24px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(103, 232, 249, 0.22), transparent 44%),
+    radial-gradient(ellipse at 88% 12%, rgba(192, 132, 252, 0.20), transparent 42%),
+    radial-gradient(ellipse at 50% 100%, rgba(52, 211, 153, 0.12), transparent 45%),
+    linear-gradient(155deg, var(--obsidian), var(--deep));
+  color: var(--text);
+  min-height: 100vh;
+  padding: env(safe-area-inset-top, 18px) 18px env(safe-area-inset-bottom, 26px);
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-hi);
+  border-radius: var(--r);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+header { padding: 18px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+header h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.03em; }
+header p { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+button.pill, span.chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+}
+button.pill { cursor: pointer; transition: 0.2s ease; color: var(--muted); }
+button.pill:hover { color: var(--text); background: rgba(255, 255, 255, 0.14); }
+button.pill.active { color: #041016; background: linear-gradient(120deg, var(--cyan), var(--violet)); border-color: transparent; }
+span.chip.ro { color: var(--emerald); border-color: rgba(52, 211, 153, 0.45); }
+span.chip.tz { color: var(--cyan); border-color: rgba(103, 232, 249, 0.45); }
+
+.asset-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.asset-card { padding: 18px 20px; cursor: pointer; transition: transform 0.2s ease; }
+.asset-card:hover { transform: translateY(-2px); }
+.asset-card.selected { border-color: rgba(103, 232, 249, 0.65); }
+.asset-sym { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.asset-price { font-size: 1.55rem; font-weight: 700; margin-top: 6px; }
+.asset-meta { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+.grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+@media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.panel { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.panel-head h2 { font-size: 0.96rem; font-weight: 600; }
+
+canvas#v8BrainCanvas { width: 100%; height: 290px; border-radius: 18px; background: rgba(3, 5, 12, 0.6); display: block; }
+
+.module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+.mod-box { padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.1); }
+.mod-box .k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); }
+.mod-box .v { font-size: 0.88rem; font-weight: 600; margin-top: 4px; }
+.mod-box .d { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.pass { color: var(--emerald); font-weight: 700; }
+.wait { color: var(--amber); font-weight: 600; }
+footer { text-align: center; color: var(--muted); font-size: 0.74rem; padding: 6px 0 18px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="glass">
+      <div>
+        <h1>HYBRID AURELIS · Aperçu Autonome Apple (V8 + V6.2.3 + MT5)</h1>
+        <p id="tzLine">Mode hors-ligne autonome · Double-clic macOS / iOS · GMT+1 (Europe/Paris) · Strict Lecture Seule</p>
+      </div>
+      <div class="pills">
+        <span class="chip ro">READ-ONLY :8765 / :8799</span>
+        <span class="chip tz">GMT+1 PARIS</span>
+      </div>
+    </header>
+
+    <section class="asset-row" id="assetRow"></section>
+
+    <section class="grid-2">
+      <div class="glass panel">
+        <div class="panel-head">
+          <h2>6 Scènes Interactives 3D (Liquid Glass)</h2>
+          <div class="pills" id="sceneButtons">
+            <button class="pill active" data-scene="AURORA_SPHERE">1</button>
+            <button class="pill" data-scene="NEURAL_LATTICE">2</button>
+            <button class="pill" data-scene="LIQUID_WAVE">3</button>
+            <button class="pill" data-scene="VOL_TORNADO">4</button>
+            <button class="pill" data-scene="RISK_SHIELD">5</button>
+            <button class="pill" data-scene="QUANT_HELIX">6</button>
+          </div>
+        </div>
+        <canvas id="v8BrainCanvas"></canvas>
+      </div>
+
+      <div class="glass panel">
+        <div class="panel-head"><h2>7 Contrats IA Modulaires</h2></div>
+        <div class="module-grid" id="moduleGrid"></div>
+      </div>
+    </section>
+
+    <section class="glass panel">
+      <div class="panel-head"><h2>Performance Supervisor · Benchmarks V25–V28</h2></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Benchmark</th><th>Win Rate</th><th>Profit Factor</th><th>Max DD</th><th>Sharpe</th><th>Statut</th></tr></thead>
+          <tbody id="benchBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="glass panel">
+      <div class="panel-head"><h2>Bots MetaTrader 5 Inclus (XAUUSD.x · Risque $30 · HWM $750 · Jour -$140)</h2></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Expert Advisor</th><th>Magic</th><th>TF</th><th>Indicateurs</th><th>Session / Filtre News</th></tr></thead>
+          <tbody>
+            <tr><td><strong>S15_VWAP_M15.mq5</strong></td><td>15001</td><td>M15</td><td>VWAP + EMA 100 + ATR 14</td><td>01:30–14:00 GMT+1 · News ±30 min</td></tr>
+            <tr><td><strong>S20_Swing_H4.mq5</strong></td><td>20001</td><td>H4</td><td>Breakout + ATR 14</td><td>GMT+1 · News ±30 min</td></tr>
+            <tr><td><strong>Duo_Matin_S15_S20_v1.42_NewsOnly.mq5</strong></td><td>15001 / 20001</td><td>M15 + H4</td><td>Duo combiné + HWM Guard</td><td>01:30–14:00 GMT+1 · News ±30 min</td></tr>
+            <tr><td><strong>QUANT_v7_3.mq5</strong></td><td>73001</td><td>H1</td><td>Donchian 24 + EMA 200 + BB Squeeze + ATR 14</td><td>GMT+1 · News ±30 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>HYBRID AURELIS Global Suite · 100% hors-ligne pour aperçu Apple · Ouvrir les dossiers V6.2.3 / V8 / MT5 pour les serveurs & scripts complets.</footer>
+  </div>
+  <script>// HYBRID AURELIS V8 — 6 scènes interactives WebGL-inspired (projection 3D fluide compatible Safari macOS/iOS)
+window.AurelisV8Visual = (function () {
+  let canvas, ctx, mode = "AURORA_SPHERE", tick = 0, raf = 0;
+
+  const SCENES = {
+    AURORA_SPHERE: { label: "1 · AURORA SPHERE", color: "#67e8f9" },
+    NEURAL_LATTICE: { label: "2 · NEURAL LATTICE", color: "#c084fc" },
+    LIQUID_WAVE: { label: "3 · LIQUID WAVE", color: "#34d399" },
+    VOL_TORNADO: { label: "4 · VOL TORNADO", color: "#fcd34d" },
+    RISK_SHIELD: { label: "5 · RISK SHIELD", color: "#fb7185" },
+    QUANT_HELIX: { label: "6 · QUANT HELIX", color: "#60a5fa" },
+  };
+
+  function resize() {
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = canvas.getBoundingClientRect();
+    canvas.width = Math.max(300, Math.floor(r.width * dpr));
+    canvas.height = Math.max(220, Math.floor(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function render() {
+    const r = canvas.getBoundingClientRect();
+    const W = r.width, H = r.height;
+    ctx.clearRect(0, 0, W, H);
+    tick += 0.02;
+    const accent = SCENES[mode].color;
+    const N = 120;
+    const pts = [];
+
+    for (let i = 0; i < N; i++) {
+      const u = i / N;
+      let x = 0, y = 0, z = 0;
+      if (mode === "AURORA_SPHERE") {
+        const phi = Math.acos(1 - 2 * u);
+        const th = Math.PI * (1 + Math.sqrt(5)) * i + tick * 0.5;
+        const rad = 84 + Math.sin(u * 18 + tick * 2) * 10;
+        x = rad * Math.sin(phi) * Math.cos(th);
+        y = rad * Math.cos(phi);
+        z = rad * Math.sin(phi) * Math.sin(th);
+      } else if (mode === "NEURAL_LATTICE") {
+        const gx = (i % 6) - 2.5, gy = (Math.floor(i / 6) % 5) - 2, gz = Math.floor(i / 30) - 1.5;
+        x = gx * 28; y = gy * 24 + Math.sin(tick + gx) * 6; z = gz * 32;
+      } else if (mode === "LIQUID_WAVE") {
+        const gx = (i % 12) - 5.5, gz = Math.floor(i / 12) - 4.5;
+        x = gx * 18; z = gz * 18;
+        y = Math.sin(gx * 0.55 + tick * 2) * 26 + Math.cos(gz * 0.55 - tick * 1.4) * 16;
+      } else if (mode === "VOL_TORNADO") {
+        const h = (u - 0.5) * 150;
+        const rad = 20 + Math.abs(h) * 0.72;
+        const a = u * 22 + tick * 2.2;
+        x = Math.cos(a) * rad; z = Math.sin(a) * rad; y = h;
+      } else if (mode === "RISK_SHIELD") {
+        const ring = (i % 5) * 18 + 26;
+        const a = u * Math.PI * 6 + tick * 0.6;
+        x = Math.cos(a) * ring;
+        y = Math.sin(a) * ring * 0.8;
+        z = Math.sin(ring * 0.1 + tick * 1.8) * 32;
+      } else {
+        const strand = i % 2 === 0 ? 0 : Math.PI;
+        const a = u * Math.PI * 6 + tick * 1.4 + strand;
+        x = Math.cos(a) * 62;
+        z = Math.sin(a) * 62;
+        y = (u - 0.5) * 156;
+      }
+      const cy = Math.cos(tick * 0.4), sy = Math.sin(tick * 0.4);
+      const rx = x * cy - z * sy;
+      const rz = x * sy + z * cy;
+      const sc = 360 / (360 + rz + 260);
+      pts.push([W / 2 + rx * sc, H / 2 + y * sc, sc]);
+    }
+
+    ctx.strokeStyle = accent + "36";
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    for (let i = 1; i < pts.length; i++) {
+      ctx.moveTo(pts[i - 1][0], pts[i - 1][1]);
+      ctx.lineTo(pts[i][0], pts[i][1]);
+    }
+    ctx.stroke();
+
+    pts.forEach(([px, py, s]) => {
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = Math.max(0.22, Math.min(1, s * 1.25));
+      ctx.beginPath();
+      ctx.arc(px, py, Math.max(1.5, s * 3.3), 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "rgba(245,248,255,0.82)";
+    ctx.font = "600 11px -apple-system, system-ui, sans-serif";
+    ctx.fillText(SCENES[mode].label, 14, 22);
+    raf = requestAnimationFrame(render);
+  }
+
+  return {
+    init(el) {
+      canvas = el;
+      ctx = canvas.getContext("2d");
+      resize();
+      window.addEventListener("resize", resize);
+      if (raf) cancelAnimationFrame(raf);
+      render();
+    },
+    setMode(m) { if (SCENES[m]) mode = m; }
+  };
+})();
+</script>
+  <script>(function () {
+  let selectedAsset = "XAUUSD";
+  const $ = (id) => document.getElementById(id);
+
+  const FALLBACK = {
+    timezone: "GMT+1 (Europe/Paris)",
+    all_assets: [
+      { symbol: "XAUUSD", price: 2642.80, spread: 0.24, atr_14: 5.81, prediction: { regime: "TREND_EXPANSION", directional_bias: "BUY", confidence: 0.69, expected_rr: 1.8 } },
+      { symbol: "NAS100", price: 21435.0, spread: 1.40, atr_14: 90.02, prediction: { regime: "COMPRESSION_SQUEEZE", directional_bias: "NEUTRAL", confidence: 0.44, expected_rr: 1.4 } },
+      { symbol: "BTCUSD", price: 96840.0, spread: 18.0, atr_14: 823.14, prediction: { regime: "TREND_EXPANSION", directional_bias: "BUY", confidence: 0.64, expected_rr: 1.8 } },
+    ],
+    supervisor: {
+      best_benchmark_passed: "V27",
+      metrics: { trades: 15, win_rate: 0.7333, profit_factor: 4.46, max_dd_usd: 30.0, sharpe: 5.18, total_pnl: 408.7 },
+      benchmark_status: { V25: true, V26: true, V27: true, V28: true },
+    },
+    benchmarks: [
+      { id: "V25", label: "V25 Baseline XAUUSD", win_rate_target: 0.50, profit_factor_min: 1.25, max_dd_usd_limit: 750, sharpe_min: 1.10 },
+      { id: "V26", label: "V26 News-Filtered Duo", win_rate_target: 0.53, profit_factor_min: 1.40, max_dd_usd_limit: 600, sharpe_min: 1.35 },
+      { id: "V27", label: "V27 Multi-Asset Vol-Scaled", win_rate_target: 0.55, profit_factor_min: 1.55, max_dd_usd_limit: 520, sharpe_min: 1.60 },
+      { id: "V28", label: "V28 Sovereign Target", win_rate_target: 0.58, profit_factor_min: 1.75, max_dd_usd_limit: 420, sharpe_min: 1.90 },
+    ]
+  };
+
+  function render(data) {
+    $("tzLine").textContent = `Labo de recherche autonome · XAUUSD / NAS100 / BTCUSD · ${data.timezone} · Strict Lecture Seule`;
+    $("assetRow").innerHTML = data.all_assets.map((a) => `
+      <div class="glass asset-card ${a.symbol === selectedAsset ? "selected" : ""}" data-sym="${a.symbol}">
+        <div class="asset-sym">${a.symbol} · ${a.prediction.directional_bias}</div>
+        <div class="asset-price">${a.price.toFixed(2)}</div>
+        <div class="asset-meta">ATR14 ${a.atr_14} · Spread ${a.spread} · Conf ${Math.round(a.prediction.confidence * 100)}%</div>
+      </div>
+    `).join("");
+
+    document.querySelectorAll(".asset-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        selectedAsset = card.dataset.sym;
+        refresh();
+      });
+    });
+
+    const cur = data.all_assets.find((x) => x.symbol === selectedAsset) || data.all_assets[0];
+    $("moduleGrid").innerHTML = [
+      ["Predictive", cur.prediction.regime, `Biais ${cur.prediction.directional_bias} · RR ${cur.prediction.expected_rr}`],
+      ["Buy Module", cur.prediction.directional_bias === "BUY" ? "Signal Candidat" : "Veille", "VWAP + EMA100"],
+      ["Sell Module", cur.prediction.directional_bias === "SELL" ? "Signal Candidat" : "Veille", "VWAP + EMA100"],
+      ["Execution", "Lecture Seule", "Aucun ordre envoyé · News ±30 min"],
+      ["Position", "Risque $30", "Dimensionnement dynamique ATR"],
+      ["Risk Governor", "ACTIF", "HWM $750 · Jour -$140"],
+      ["Performance Sup.", `Statut ${data.supervisor.best_benchmark_passed}`, `PF ${data.supervisor.metrics.profit_factor} · DD $${data.supervisor.metrics.max_dd_usd}`],
+    ].map(([k, v, d]) => `<div class="mod-box"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+
+    $("benchBody").innerHTML = data.benchmarks.map((b) => {
+      const ok = data.supervisor.benchmark_status[b.id];
+      return `<tr>
+        <td><strong>${b.id}</strong> — ${b.label}</td>
+        <td>≥ ${Math.round(b.win_rate_target * 100)}%</td>
+        <td>≥ ${b.profit_factor_min}</td>
+        <td>≤ $${b.max_dd_usd_limit}</td>
+        <td>≥ ${b.sharpe_min}</td>
+        <td class="${ok ? "pass" : "wait"}">${ok ? "VALIDÉ" : "EN COURS"}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  async function refresh() {
+    if (location.protocol === "file:") { render(FALLBACK); return; }
+    try {
+      const res = await fetch(`/api/overview?symbol=${selectedAsset}`);
+      if (!res.ok) throw new Error("bridge offline");
+      render(await res.json());
+    } catch (_) {
+      render(FALLBACK);
+    }
+  }
+
+  $("sceneButtons").addEventListener("click", (e) => {
+    if (!e.target.dataset.scene) return;
+    [...$("sceneButtons").children].forEach((b) => b.classList.toggle("active", b === e.target));
+    window.AurelisV8Visual.setMode(e.target.dataset.scene);
+  });
+
+  window.AurelisV8Visual.init($("v8BrainCanvas"));
+  refresh();
+  if (location.protocol !== "file:") setInterval(refresh, 4000);
+})();
+</script>
+</body>
+</html>

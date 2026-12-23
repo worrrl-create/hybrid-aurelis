@@ -1,0 +1,46 @@
+{
+  "timezone": "GMT+1 (Europe/Paris)",
+  "note": "Benchmarks quantitatifs de référence V25–V28 pour le Performance Supervisor.",
+  "benchmarks": [
+    {
+      "id": "V25",
+      "label": "V25 Baseline XAUUSD",
+      "win_rate_target": 0.5,
+      "profit_factor_min": 1.25,
+      "max_dd_usd_limit": 750.0,
+      "sharpe_min": 1.1,
+      "daily_cap_usd": 140.0,
+      "focus": "Stabilité Prop Firm & drawdown contenu"
+    },
+    {
+      "id": "V26",
+      "label": "V26 News-Filtered Duo",
+      "win_rate_target": 0.53,
+      "profit_factor_min": 1.4,
+      "max_dd_usd_limit": 600.0,
+      "sharpe_min": 1.35,
+      "daily_cap_usd": 140.0,
+      "focus": "Session 01:30–14:00 GMT+1 + pause news USD ±30 min"
+    },
+    {
+      "id": "V27",
+      "label": "V27 Multi-Asset Vol-Scaled",
+      "win_rate_target": 0.55,
+      "profit_factor_min": 1.55,
+      "max_dd_usd_limit": 520.0,
+      "sharpe_min": 1.6,
+      "daily_cap_usd": 140.0,
+      "focus": "XAUUSD / NAS100 / BTCUSD pondération ATR"
+    },
+    {
+      "id": "V28",
+      "label": "V28 Sovereign Target",
+      "win_rate_target": 0.58,
+      "profit_factor_min": 1.75,
+      "max_dd_usd_limit": 420.0,
+      "sharpe_min": 1.9,
+      "daily_cap_usd": 140.0,
+      "focus": "Gouvernance risque adaptative & filtre squeeze"
+    }
+  ]
+}

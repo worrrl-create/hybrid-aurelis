@@ -1,0 +1,53 @@
+{
+  "symbol": "XAUUSD.x",
+  "timezone": "GMT+1 (Europe/Paris)",
+  "server_offset_label": "GMT+1",
+  "risk_per_trade_usd": 30.0,
+  "max_daily_loss_usd": 140.0,
+  "max_total_drawdown_hwm_usd": 750.0,
+  "morning_session_start": "01:30",
+  "morning_session_end": "14:00",
+  "usd_news_pause_minutes_before": 30,
+  "usd_news_pause_minutes_after": 30,
+  "strategies": [
+    {
+      "name": "S15_VWAP_M15",
+      "magic": 15001,
+      "timeframe": "M15",
+      "indicators": [
+        "VWAP",
+        "EMA 100",
+        "ATR 14"
+      ]
+    },
+    {
+      "name": "S20_Swing_H4",
+      "magic": 20001,
+      "timeframe": "H4",
+      "indicators": [
+        "Breakout",
+        "ATR 14"
+      ]
+    },
+    {
+      "name": "Duo_Matin_S15_S20_v1.42_NewsOnly",
+      "magic": [
+        15001,
+        20001
+      ],
+      "timeframe": "M15+H4",
+      "session": "01:30-14:00 GMT+1"
+    },
+    {
+      "name": "QUANT_v7_3",
+      "magic": 73001,
+      "timeframe": "H1",
+      "indicators": [
+        "Donchian 24",
+        "EMA 200",
+        "Bollinger Squeeze",
+        "ATR 14"
+      ]
+    }
+  ]
+}

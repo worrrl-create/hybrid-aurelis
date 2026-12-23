@@ -1,0 +1,26 @@
+{
+  "app": "HYBRID AURELIS V8 Liquid Glass",
+  "version": "8.0.0",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "read_only": true,
+  "allow_order_execution": false,
+  "timezone": "Europe/Paris",
+  "utc_offset_label": "GMT+1",
+  "assets": [
+    "XAUUSD",
+    "NAS100",
+    "BTCUSD"
+  ],
+  "prop_firm_limits": {
+    "total_dd_hwm_usd": 750.0,
+    "daily_loss_cap_usd": 140.0,
+    "risk_per_trade_usd": 30.0,
+    "news_pause_minutes_before": 30,
+    "news_pause_minutes_after": 30
+  },
+  "tailscale": {
+    "recommended_mode": "tailscale serve --bg http://127.0.0.1:8765",
+    "public_exposure": false
+  }
+}
