@@ -1,10 +1,9 @@
 {
-  "name": "HYBRID AURELIS V6.2.3",
+  "name": "AURELIS Global Suite",
   "short_name": "AURELIS",
-  "start_url": "/",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#05070d",
   "theme_color": "#0b1220",
-  "lang": "fr",
-  "orientation": "portrait-primary"
+  "lang": "fr"
 }

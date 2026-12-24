@@ -5,112 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>HYBRID AURELIS V6.2.3 — Aurora SF</title>
-  <link rel="manifest" href="/static/manifest.json" />
-  <link rel="stylesheet" href="/static/styles.css" />
+  <title>AURELIS GLOBAL SUITE — Liquid Glass Hub</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./hub_styles.css" />
 </head>
 <body>
-  <div class="app">
-    <header class="glass topbar">
-      <div class="brand">
-        <h1>HYBRID AURELIS V6.2.3</h1>
-        <p id="sessionLine">Supervision MetaTrader 5 · Aurora SF Liquid Glass · GMT+1 (Paris)</p>
+  <div class="container">
+    <header class="glass">
+      <div>
+        <h1>HYBRID AURELIS · Global Hub</h1>
+        <p class="sub">Supervision XAUUSD, Prop Firm Risk & Liquid Glass UI — Déploiement plat GitHub Pages</p>
       </div>
       <div class="badges">
-        <span class="badge ro">LECTURE SEULE</span>
-        <span class="badge tz">GMT+1 PARIS</span>
-        <span class="badge" id="modeBadge">MODE LOCAL</span>
+        <span class="badge tz" id="parisClock">--:--:-- GMT+1</span>
+        <span class="badge ro" id="activeSession">Session…</span>
+        <span class="badge">LECTURE SEULE</span>
       </div>
     </header>
 
-    <section class="glass panel">
-      <div class="panel-head">
-        <h2>Authentification OTP & Connexion Serveur</h2>
-        <div class="auth-bar">
-          <input id="otpInput" maxlength="6" placeholder="OTP 6 chiffres" inputmode="numeric" />
-          <button class="pill active" id="otpBtn">Déverrouiller</button>
-          <span id="authStatus" class="badge">Démo locale active</span>
+    <section class="glass">
+      <div class="kpi-row">
+        <div class="kpi"><div class="label">Stratégies MT5</div><div class="val">4 EAs + Guard</div></div>
+        <div class="kpi"><div class="label">Fuseau Serveur</div><div class="val">GMT+1 (Paris)</div></div>
+        <div class="kpi"><div class="label">Pause News</div><div class="val">15 – 30 min</div></div>
+        <div class="kpi"><div class="label">Architecture</div><div class="val">100% Flat / PWA</div></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <a class="glass card" href="./v623_index.html">
+        <div>
+          <span class="tag">Interface Live / Démo</span>
+          <h2>HYBRID AURELIS V6.2.3</h2>
+          <p>Tableau Aurora SF complet : chandeliers XAUUSD.x, VWAP/EMA, 6 moteurs 3D Brain Vision, Monte Carlo (10 000 itérations) et Quart-Kelly.</p>
         </div>
-      </div>
-    </section>
+        <span class="btn">Ouvrir V6.2.3 →</span>
+      </a>
 
-    <section class="grid-kpi">
-      <div class="glass kpi"><div class="label">Symbole / Bid</div><div class="val" id="kpiBid">—</div><div class="sub" id="kpiSpread">Spread —</div></div>
-      <div class="glass kpi"><div class="label">Équité / Balance</div><div class="val" id="kpiEquity">—</div><div class="sub" id="kpiBalance">Balance —</div></div>
-      <div class="glass kpi"><div class="label">PnL Flottant</div><div class="val" id="kpiFloat">—</div><div class="sub" id="kpiDaily">Jour — / Cap -$140</div></div>
-      <div class="glass kpi"><div class="label">Drawdown HWM</div><div class="val" id="kpiDD">—</div><div class="sub" id="kpiDDLim">Limite $750 · Risque $30/trade</div></div>
-    </section>
-
-    <section class="grid-main">
-      <div class="glass panel">
-        <div class="panel-head">
-          <h2>XAUUSD.x · Chandeliers & VWAP / EMA</h2>
-          <div class="seg" id="tfButtons">
-            <button class="pill active" data-tf="M15">M15</button>
-            <button class="pill" data-tf="H1">H1</button>
-            <button class="pill" data-tf="H4">H4</button>
-          </div>
+      <a class="glass card" href="./v8_index.html">
+        <div>
+          <span class="tag">Labo IA Modulaire</span>
+          <h2>HYBRID AURELIS V8 Liquid Glass</h2>
+          <p>6 scènes interactives 3D WebGL, 7 contrats IA modulaires et tableau Performance Supervisor V25–V28 (XAUUSD / NAS100 / BTCUSD).</p>
         </div>
-        <canvas id="candleCanvas"></canvas>
-      </div>
+        <span class="btn">Ouvrir V8 →</span>
+      </a>
 
-      <div class="glass panel">
-        <div class="panel-head">
-          <h2>Brain Vision · 6 Moteurs 3D</h2>
-          <div class="seg" id="brainButtons">
-            <button class="pill active" data-mode="ORBIT">ORBIT</button>
-            <button class="pill" data-mode="SURGE">SURGE</button>
-            <button class="pill" data-mode="STRATA">STRATA</button>
-            <button class="pill" data-mode="SWARM">SWARM</button>
-            <button class="pill" data-mode="RISK">RISK</button>
-            <button class="pill" data-mode="EXECUTION">EXEC</button>
-          </div>
+      <a class="glass card" href="./AURELIS_V8_Standalone_Preview.html">
+        <div>
+          <span class="tag">Autonome 1 Fichier</span>
+          <h2>V8 Standalone Preview</h2>
+          <p>Aperçu complet autonome en un seul fichier HTML prêt à tester directement dans Safari sur iPhone ou macOS sans serveur.</p>
         </div>
-        <canvas id="brainCanvas"></canvas>
-      </div>
-    </section>
+        <span class="btn">Lancer l'aperçu →</span>
+      </a>
 
-    <section class="grid-main">
-      <div class="glass panel">
-        <div class="panel-head">
-          <h2>Monte Carlo (10 000 itérations)</h2>
-          <button class="pill active" id="runMcBtn">Relancer</button>
+      <a class="glass card" href="./strategies_hub.html">
+        <div>
+          <span class="tag">MetaTrader 5 · XAUUSD</span>
+          <h2>Centre des Stratégies MT5</h2>
+          <p>Planning horaire GMT+1 des bots (Duo Matin S15 + S20, S15 VWAP M15, S20 Swing H4, QUANT v7.3) et règles AurelisPropGuard.</p>
         </div>
-        <canvas id="mcCanvas"></canvas>
-        <div id="mcStats" style="font-size:0.78rem;color:var(--muted);">—</div>
-      </div>
+        <span class="btn">Voir les bots →</span>
+      </a>
 
-      <div class="glass panel">
-        <div class="panel-head"><h2>Surface de Quart-Kelly (Prop Firm %)</h2></div>
-        <div id="kellyGrid" class="kelly-grid"></div>
-      </div>
+      <a class="glass card" href="./risk_calc.html">
+        <div>
+          <span class="tag">Outil Interactif</span>
+          <h2>Calculateur Risk & Prop Firm</h2>
+          <p>Calcule en direct ta taille de lot XAUUSD, la distance SL, le risque en $/%, le drawdown HWM restant et la limite journalière.</p>
+        </div>
+        <span class="btn">Calculer le risque →</span>
+      </a>
     </section>
 
-    <section class="glass panel">
-      <div class="panel-head"><h2>Registre Bots & Magic Numbers (GMT+1)</h2></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Stratégie</th><th>Magic</th><th>TF</th><th>Risque</th><th>Session</th><th>Filtre News</th><th>État</th></tr></thead>
-          <tbody id="botsBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="glass panel">
-      <div class="panel-head"><h2>Historique récent (lecture seule)</h2></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Heure (GMT+1)</th><th>Ticket</th><th>Stratégie</th><th>Sens</th><th>Lot</th><th>PnL ($)</th></tr></thead>
-          <tbody id="histBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <p class="footer-note">HYBRID AURELIS V6.2.3 · Aucune fonction d'exécution d'ordre · Connexion privée recommandée via Tailscale Serve.</p>
+    <p class="footer">AURELIS GLOBAL SUITE · Version Max Flat · Compatible GitHub Pages, iPhone Safari & Tailscale · Aucun ordre réel exécuté depuis le navigateur.</p>
   </div>
-
-  <script src="/static/chart.js"></script>
-  <script src="/static/brain3d.js"></script>
-  <script src="/static/app.js"></script>
+  <script src="./hub_app.js"></script>
 </body>
 </html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AURELIS — Calculateur Prop Firm & XAUUSD</title>
+  <link rel="stylesheet" href="./hub_styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="glass">
+      <div>
+        <h1>Calculateur Risk & Prop Firm (XAUUSD)</h1>
+        <p class="sub">Taille de lot standard (1 lot = $100 / $1.00 de mouvement) & marge de sécurité HWM</p>
+      </div>
+      <div class="badges">
+        <span class="badge tz" id="parisClock">--:--:-- GMT+1</span>
+        <a class="btn" href="./index.html">← Hub</a>
+      </div>
+    </header>
+
+    <section class="glass" id="rcForm">
+      <h2>Paramètres du compte</h2>
+      <div class="form-grid">
+        <label>Capital / Balance ($)
+          <input type="number" id="rcBalance" value="10000" step="100" />
+        </label>
+        <label>Risque par trade (%)
+          <input type="number" id="rcRiskPct" value="0.3" step="0.05" />
+        </label>
+        <label>Stop Loss XAUUSD ($ d'écart)
+          <input type="number" id="rcSl" value="5.0" step="0.5" />
+        </label>
+        <label>Cap perte journalière ($)
+          <input type="number" id="rcDailyCap" value="140" step="10" />
+        </label>
+        <label>Drawdown HWM max ($)
+          <input type="number" id="rcHwm" value="750" step="50" />
+        </label>
+      </div>
+    </section>
+
+    <section class="glass">
+      <h2>Résultats instantanés</h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="label">Risque / Trade</div><div class="val" id="outRiskAmt">$30.00</div></div>
+        <div class="kpi"><div class="label">Taille conseillée</div><div class="val" id="outLots">0.06 lot</div></div>
+        <div class="kpi"><div class="label">SL avant Cap Jour</div><div class="val" id="outDailyTrades">4 SL</div></div>
+        <div class="kpi"><div class="label">SL avant HWM Max</div><div class="val" id="outHwmTrades">25 SL</div></div>
+      </div>
+      <div id="outWarn" role="status" aria-live="polite" style="font-size:.85em;opacity:.85;margin-top:.6em"></div>
+    </section>
+  </div>
+  <script src="./hub_app.js"></script>
+  <script src="./risk_calc.js"></script>
+</body>
+</html>

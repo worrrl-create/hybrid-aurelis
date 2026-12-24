@@ -1,13 +1,33 @@
-"""HYBRID AURELIS V6.2.3 — Moteur quantitatif (Monte Carlo 10k, surface de Kelly, HWM)."""
+"""HYBRID AURELIS V6.2.3 — Moteur quantitatif (Monte Carlo, surface de Kelly, HWM).
+
+Sous-lot 1B :
+- seed=None par défaut : chaque appel tire un nouveau Monte Carlo. La graine utilisée est renvoyée
+  (seed_used) pour pouvoir reproduire un résultat précis.
+- Valeurs par défaut issues de aurelis_master_config.json (account).
+- Probabilité de breach calculée sur le drawdown intra-trajectoire (HWM), pas seulement sur l'équité finale.
+"""
 from __future__ import annotations
 
-import math
-from typing import Dict, List
+import secrets
+from typing import Dict, List, Optional
+
 import numpy as np
 
+from aurelis_config import account_settings
 
-def compute_hwm_metrics(equity_curve: List[float], daily_loss_cap: float = 140.0, total_dd_limit: float = 750.0) -> Dict[str, float]:
-    """Calcule le High Water Mark (HWM) et la marge de sécurité Prop Firm."""
+DEFAULT_RR_RATIO = 1.65  # paramètre de simulation, non confirmé par un backtest
+
+
+def compute_hwm_metrics(
+    equity_curve: List[float],
+    daily_loss_cap: Optional[float] = None,
+    total_dd_limit: Optional[float] = None,
+) -> Dict[str, float]:
+    """Calcule le High Water Mark (HWM) et la marge restante avant la limite Prop Firm."""
+    acc = account_settings()
+    daily_loss_cap = acc["daily_loss_cap_usd"] if daily_loss_cap is None else daily_loss_cap
+    total_dd_limit = acc["hwm_max_usd"] if total_dd_limit is None else total_dd_limit
+
     if not equity_curve:
         return {
             "equity": 0.0,
@@ -34,21 +54,30 @@ def compute_hwm_metrics(equity_curve: List[float], daily_loss_cap: float = 140.0
 
 def run_monte_carlo(
     win_rate: float = 0.54,
-    rr_ratio: float = 1.65,
-    risk_usd: float = 30.0,
+    rr_ratio: float = DEFAULT_RR_RATIO,
+    risk_usd: Optional[float] = None,
     trades: int = 120,
     iterations: int = 10000,
-    starting_equity: float = 10000.0,
-    dd_limit: float = 750.0,
-    seed: int = 42,
+    starting_equity: Optional[float] = None,
+    dd_limit: Optional[float] = None,
+    seed: Optional[int] = None,
 ) -> Dict[str, object]:
-    """Simulation vectorisée Monte Carlo (10 000 itérations par défaut)."""
+    """
+    Simulation vectorisée. seed=None : nouveau tirage à chaque appel (seed_used renvoyée).
+    Le résultat n'est PAS une preuve de performance : il dépend des paramètres saisis.
+    """
+    acc = account_settings()
+    risk_usd = acc["risk_per_trade_usd"] if risk_usd is None else risk_usd
+    starting_equity = acc["reference_balance_usd"] if starting_equity is None else starting_equity
+    dd_limit = acc["hwm_max_usd"] if dd_limit is None else dd_limit
+
     if not (0.01 <= win_rate <= 0.99):
         raise ValueError("win_rate doit être compris entre 0.01 et 0.99")
     if rr_ratio <= 0 or risk_usd <= 0 or trades <= 0 or iterations <= 0:
         raise ValueError("Les paramètres numériques doivent être strictement positifs")
 
-    rng = np.random.default_rng(seed)
+    seed_used = secrets.randbits(32) if seed is None else int(seed)
+    rng = np.random.default_rng(seed_used)
     wins = rng.random((iterations, trades)) < win_rate
     pnl = np.where(wins, risk_usd * rr_ratio, -risk_usd)
     curves = starting_equity + np.cumsum(pnl, axis=1)
@@ -59,10 +88,9 @@ def run_monte_carlo(
     max_dd = np.max(drawdowns, axis=1)
     final_equity = curves[:, -1]
 
-    ruin_prob = float(np.mean(max_dd >= dd_limit)) * 100.0
+    breach_prob = float(np.mean(max_dd >= dd_limit)) * 100.0
     p5, p25, p50, p75, p95 = [float(x) for x in np.percentile(final_equity, [5, 25, 50, 75, 95])]
 
-    # 5 trajectoires représentatives sous-échantillonnées pour affichage frontend
     step = max(1, trades // 40)
     sample_idx = np.argsort(final_equity)[[int(iterations * q) for q in (0.05, 0.25, 0.50, 0.75, 0.95)]]
     sample_paths = np.round(curves_with_start[sample_idx, ::step], 2).tolist()
@@ -83,17 +111,18 @@ def run_monte_carlo(
         },
         "max_dd_p95": round(float(np.percentile(max_dd, 95)), 2),
         "max_dd_median": round(float(np.median(max_dd)), 2),
-        "prob_breach_dd_pct": round(ruin_prob, 2),
+        "prob_breach_dd_pct": round(breach_prob, 2),
         "dd_limit": round(dd_limit, 2),
+        "seed_used": seed_used,
         "sample_paths": sample_paths,
     }
 
 
 def compute_kelly_surface(
-    win_rates: List[float] | None = None,
-    rr_ratios: List[float] | None = None,
+    win_rates: Optional[List[float]] = None,
+    rr_ratios: Optional[List[float]] = None,
 ) -> Dict[str, object]:
-    """Calcule la fraction de Kelly complète et le quart-Kelly (recommandé Prop Firm)."""
+    """Fraction de Kelly complète et quart-Kelly (grille indicative, pas une recommandation)."""
     w_grid = win_rates or [0.40, 0.45, 0.50, 0.55, 0.60, 0.65]
     r_grid = rr_ratios or [1.0, 1.25, 1.5, 1.75, 2.0, 2.5]
 

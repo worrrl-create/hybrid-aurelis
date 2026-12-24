@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AURELIS — Centre des Stratégies MT5 (GMT+1)</title>
+  <link rel="stylesheet" href="./hub_styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="glass">
+      <div>
+        <h1>Centre des Stratégies MT5 · XAUUSD</h1>
+        <p class="sub">Isolation des sessions Overnight/Matin et US · Alignement serveur GMT+1 (Paris)</p>
+      </div>
+      <div class="badges">
+        <span class="badge tz" id="parisClock">--:--:-- GMT+1</span>
+        <a class="btn" href="./index.html">← Hub</a>
+      </div>
+    </header>
+
+    <section class="glass">
+      <h2>Matrice des Expert Advisors</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Fichier EA</th>
+              <th>Rôle / Style</th>
+              <th>Timeframe</th>
+              <th>Fenêtre (GMT+1)</th>
+              <th>Filtre News</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Duo_Matin_S15_S20_v1.42_NewsOnly.mq5</code></td>
+              <td>Duo combiné Overnight / Matin</td>
+              <td>M15 / H4</td>
+              <td>01:30 → 13:00</td>
+              <td>Pause 15–30 min avant/après</td>
+            </tr>
+            <tr>
+              <td><code>S15_VWAP_M15.mq5</code></td>
+              <td>Mean-reversion / Pullback VWAP</td>
+              <td>M15</td>
+              <td>01:30 → 13:00</td>
+              <td>AurelisPropGuard + News</td>
+            </tr>
+            <tr>
+              <td><code>S20_Swing_H4.mq5</code></td>
+              <td>Suivi de tendance Swing</td>
+              <td>H4</td>
+              <td>Continu (hors rollover)</td>
+              <td>Protection HWM & cap jour</td>
+            </tr>
+            <tr>
+              <td><code>QUANT_v7_3.mq5</code></td>
+              <td>Moteur quantitatif / Session US</td>
+              <td>M15 / H1</td>
+              <td>13:00 → 22:00</td>
+              <td>Pause News haute importance</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="glass">
+      <h2>Règles de Protection (<code>AurelisPropGuard.mqh</code>)</h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="label">Début Matin</div><div class="val">01:30 GMT+1</div></div>
+        <div class="kpi"><div class="label">Pause Annonces</div><div class="val">15 – 30 min</div></div>
+        <div class="kpi"><div class="label">Cap Journalier</div><div class="val">Config JSON</div></div>
+        <div class="kpi"><div class="label">Drawdown HWM</div><div class="val">Suivi continu</div></div>
+      </div>
+    </section>
+  </div>
+  <script src="./hub_app.js"></script>
+</body>
+</html>

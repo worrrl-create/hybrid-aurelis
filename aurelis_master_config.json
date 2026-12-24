@@ -1,0 +1,216 @@
+{
+  "_meta": {
+    "project": "HYBRID AURELIS",
+    "version": "1.1.0-lot1",
+    "description": "Source unique de vérité pour les scripts Python, le Hub web et les règles MQL5. Les champs TODO_VERIFY doivent être confirmés avant tout réglage chiffré des EA v2. MQL5 ne lit pas ce JSON nativement : la synchronisation passe par un script générateur qui écrit AurelisConfigGenerated.mqh, ou par une copie manuelle dans les input des EA.",
+    "legend": "TODO_VERIFY = valeur non confirmée par le broker ou la Prop Firm. Ne pas dimensionner un ordre réel avec."
+  },
+  "timezone": {
+    "mode": "FIXED_GMT1",
+    "_mode_options": [
+      "FIXED_GMT1",
+      "EUROPE_PARIS"
+    ],
+    "_mode_explanation": "FIXED_GMT1 = +1 h toute l'année. EUROPE_PARIS = IANA Europe/Paris (+1 hiver, +2 été). Même choix dans Python, JS et MQL5.",
+    "fixed_offset_hours": 1,
+    "iana_zone": "Europe/Paris",
+    "broker_server_offset_winter_hours": 1,
+    "broker_server_offset_summer_hours": "TODO_VERIFY"
+  },
+  "account": {
+    "reference_balance_usd": 10000,
+    "risk_per_trade_usd": 30,
+    "risk_per_trade_pct": 0.3,
+    "daily_loss_cap_usd": 140,
+    "hwm_max_usd": 750,
+    "max_portfolio_exposure_usd": 45,
+    "max_portfolio_exposure_note": "Plafond d'exposition simultanée tous EA confondus sur XAUUSD.x (1,5 R). Valeur retenue, à valider.",
+    "confirmed": true
+  },
+  "prop_firm": {
+    "hwm_type": "TODO_VERIFY",
+    "_hwm_type_options": [
+      "trailing_intraday",
+      "static_eod",
+      "static_initial"
+    ],
+    "daily_reset": {
+      "time": "TODO_VERIFY",
+      "timezone": "TODO_VERIFY",
+      "_examples": [
+        "00:00 UTC",
+        "17:00 America/New_York",
+        "00:00 Europe/Paris",
+        "heure serveur broker"
+      ]
+    },
+    "phase1_target_pct": "TODO_VERIFY",
+    "phase2_target_pct": "TODO_VERIFY",
+    "min_trading_days": "TODO_VERIFY"
+  },
+  "sessions": {
+    "timezone_ref": "timezone.mode",
+    "eu_morning_window": {
+      "start": "01:30",
+      "end": "14:00"
+    },
+    "us_session_window": {
+      "start": "14:00",
+      "end": "22:00"
+    },
+    "blind_spot_forbidden": "14:00–14:30 ne doit plus être un trou : la fenêtre US démarre à 14:00.",
+    "source_of_truth": "Fenêtres EA (shared_prop_firm_params.json, .mq5). Aligner session_scheduler.py, news_windows_gmt1.json (actuellement 01:30–13:00 / 13:00–22:00) et le Hub.",
+    "rollover_exclusion": {
+      "start": "22:55",
+      "end": "01:15",
+      "note": "Référencé dans le protocole QUANT v2. Application à valider."
+    },
+    "friday_late_exclusion_from": "TODO_VERIFY"
+  },
+  "news": {
+    "pre_minutes": 30,
+    "post_minutes": 30,
+    "source_of_truth": "30 / 30 partout. news_windows_gmt1.json contient encore 15 / 30 : à aligner.",
+    "historical_csv_path": "TODO_VERIFY",
+    "impact_filter": [
+      "HIGH"
+    ],
+    "currencies_filter": [
+      "USD",
+      "EUR"
+    ],
+    "events_tracked": [
+      "NFP",
+      "CPI",
+      "FOMC",
+      "ECB Rate",
+      "Powell Speech",
+      "US Retail Sales",
+      "Initial Jobless Claims"
+    ],
+    "events_currency": {
+      "NFP": "USD",
+      "CPI": "USD",
+      "FOMC": "USD",
+      "ECB Rate": "EUR",
+      "Powell Speech": "USD",
+      "US Retail Sales": "USD",
+      "Initial Jobless Claims": "USD"
+    },
+    "events_tracked_note": "Liste alignée sur news_windows_gmt1.json. ECB Rate nécessite EUR dans CalendarValueHistory."
+  },
+  "symbols": {
+    "XAUUSD.x": {
+      "default": true,
+      "contract_size": 100,
+      "contract_size_note": "1 lot = 100 $ par mouvement de 1,00 $ (valeur fournie par l'utilisateur)",
+      "tick_size": "TODO_VERIFY",
+      "tick_value": "TODO_VERIFY",
+      "vol_min": "TODO_VERIFY",
+      "vol_max": "TODO_VERIFY",
+      "vol_step": "TODO_VERIFY",
+      "digits": "TODO_VERIFY",
+      "commission_round_trip_usd_per_lot": "TODO_VERIFY",
+      "spread_avg_points": "TODO_VERIFY",
+      "max_spread_points": "TODO_VERIFY",
+      "stops_level_points": "TODO_VERIFY",
+      "swap_long": "TODO_VERIFY",
+      "swap_short": "TODO_VERIFY"
+    },
+    "XAUUSD": {
+      "default": false,
+      "note": "Alias sans suffixe. Ne pas mélanger avec XAUUSD.x.",
+      "contract_size": "TODO_VERIFY",
+      "tick_size": "TODO_VERIFY",
+      "tick_value": "TODO_VERIFY",
+      "vol_min": "TODO_VERIFY",
+      "vol_step": "TODO_VERIFY"
+    },
+    "NAS100": {
+      "default": false,
+      "contract_size": "TODO_VERIFY",
+      "tick_size": "TODO_VERIFY",
+      "tick_value": "TODO_VERIFY",
+      "vol_min": "TODO_VERIFY",
+      "vol_step": "TODO_VERIFY"
+    },
+    "BTCUSD": {
+      "default": false,
+      "contract_size": "TODO_VERIFY",
+      "tick_size": "TODO_VERIFY",
+      "tick_value": "TODO_VERIFY",
+      "vol_min": "TODO_VERIFY",
+      "vol_step": "TODO_VERIFY"
+    }
+  },
+  "magics": {
+    "S15_VWAP_M15": 15001,
+    "S20_Swing_H4": 20001,
+    "QUANT_v7_3": 73001,
+    "DUO_MATIN_S15": 15101,
+    "DUO_MATIN_S20": 20101,
+    "_note": "Magics disjoints, zéro collision. Duo Matin passe de 15001/20001 à 15101/20101 : à modifier dans le .mq5 et les tests."
+  },
+  "security": {
+    "mode": "READ_ONLY",
+    "forbidden_mt5_calls": [
+      "order_send",
+      "order_check",
+      "positions_close",
+      "order_calc_margin",
+      "login"
+    ],
+    "secrets_in_code": false,
+    "api_base_url_example": "https://<pc>.<tailnet>.ts.net",
+    "api_base_url_forbidden_patterns": [
+      "127.0.0.1",
+      "localhost",
+      "http://100."
+    ],
+    "api_base_url_forbidden_scope": "Règle pour le mode distant GitHub Pages / iPhone uniquement. En local sur le PC, 127.0.0.1 reste autorisé.",
+    "cors_allowed_origins_env": "AURELIS_CORS_ORIGINS",
+    "cors_default": "https://worrrl-create.github.io",
+    "otp": {
+      "length": 6,
+      "ttl_seconds": 300,
+      "session_ttl_seconds": 43200,
+      "max_attempts": 5,
+      "lockout_seconds": 900
+    },
+    "sse_token_transport": "fetch_stream_authorization_header",
+    "sse_token_transport_note": "EventSource ne permet pas d'envoyer l'en-tête Authorization. Safari ITP bloque aussi les cookies cross-origin github.io vers *.ts.net. Le flux SSE passe donc par fetch avec un en-tête Authorization.",
+    "sse_token_in_query_string": false
+  },
+  "stats": {
+    "min_sample_trades": 100,
+    "recommended_oos_trades_min": 200,
+    "recommended_oos_trades_max": 300,
+    "annualization_days": 252,
+    "daily_aggregation": true,
+    "bootstrap_iterations": 2000,
+    "bootstrap_confidence": 0.95,
+    "top_trade_exclusion_pct": 0.05
+  },
+  "web": {
+    "paths": "relatifs ./ uniquement",
+    "bundler": "none",
+    "cache_busting_param": "v",
+    "cache_version": "1.1.0-lot1",
+    "start_url": "./index.html",
+    "start_url_note": "v623_manifest.json et v8_manifest.json utilisent encore '/' : à corriger."
+  },
+  "frozen_modules": {
+    "brain3d.js": "NE PAS MODIFIER (6 scènes 3D)",
+    "brain_webgl.js": "NE PAS MODIFIER (6 scènes 3D)"
+  },
+  "regime": {
+    "_note": "Régimes HMM 4 états. Abstention si max_prob < confidence_threshold. calibrated reste false sans rapport OOS validé.",
+    "confidence_threshold": 0.8,
+    "model_path": "models/hmm_xauusd_m15.json",
+    "allowed_thresholds_for_oos": [
+      0.6,
+      0.7,
+      0.8
+    ]
+  }
+}

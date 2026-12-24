@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "version": "1.1.0-lot1",
+    "source_of_truth": "aurelis_master_config.json",
+    "note": "Ce fichier doit rester aligné sur la config maître. En cas de différence, la config maître fait foi."
+  },
+
+  "timezone": "GMT+1 (Europe/Paris)",
+  "timezone_mode_ref": "aurelis_master_config.json > timezone.mode",
+
+  "default_pause_minutes_before": 30,
+  "default_pause_minutes_after": 30,
+
+  "impact_filter": ["HIGH"],
+
+  "currencies": ["USD", "EUR"],
+  "eur_filter_mode": "ALL_HIGH",
+  "_eur_filter_mode_options": [
+    "ALL_HIGH: toutes les news HIGH EUR (prudent, valeur par défaut)",
+    "ECB_ONLY: uniquement ECB Rate"
+  ],
+
+  "tracked_events": [
+    "NFP",
+    "CPI",
+    "FOMC",
+    "ECB Rate",
+    "Powell Speech",
+    "US Retail Sales",
+    "Initial Jobless Claims"
+  ],
+
+  "events_currency": {
+    "NFP": "USD",
+    "CPI": "USD",
+    "FOMC": "USD",
+    "ECB Rate": "EUR",
+    "Powell Speech": "USD",
+    "US Retail Sales": "USD",
+    "Initial Jobless Claims": "USD"
+  },
+
+  "mql5_calendar_call": {
+    "function": "CalendarValueHistory(values, t_from, t_to, country_code, currency)",
+    "country_code": "NULL",
+    "currency_per_call": "appeler une fois par devise de currencies, puis fusionner les résultats",
+    "note": "country_code doit rester NULL. Ne pas passer une devise dans country_code."
+  },
+
+  "sessions": {
+    "eu_morning": {
+      "start": "01:30",
+      "end": "14:00",
+      "bots": ["Duo_Matin_S15_S20_v1.42_NewsOnly", "S15_VWAP_M15", "S20_Swing_H4"]
+    },
+    "us_session": {
+      "start": "14:00",
+      "end": "22:00",
+      "bots": ["QUANT_v7_3", "S20_Swing_H4"]
+    },
+    "blind_spot_forbidden": "Aucun trou entre 14:00 et 14:30. La fenêtre US démarre à 14:00."
+  }
+}
