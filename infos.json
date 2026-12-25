@@ -1,0 +1,212 @@
+{
+ "version": 30,
+ "date": "2026-12-25",
+ "nouveautes": [
+  "Animation du Brain : rendu plus net et plus professionnel",
+  "Murs d’options : un robot peut les chercher chaque jour à votre place (repère seulement)"
+ ],
+ "fermes": [
+  "2026-12-25",
+  "2027-01-01"
+ ],
+ "news": [
+  {
+   "t": "2026-12-28T08:30-05:00",
+   "d": "USD",
+   "i": 2,
+   "n": "Stocks au détail hors autos"
+  },
+  {
+   "t": "2026-12-30T14:00-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Compte rendu de la Fed (FOMC)"
+  },
+  {
+   "t": "2026-12-31T08:30-05:00",
+   "d": "USD",
+   "i": 2,
+   "n": "Inscriptions au chômage"
+  },
+  {
+   "t": "2027-01-05T10:00-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "ISM manufacturier"
+  },
+  {
+   "t": "2027-01-05T10:00-05:00",
+   "d": "USD",
+   "i": 2,
+   "n": "Offres d’emploi (JOLTS)"
+  },
+  {
+   "t": "2027-01-07T08:30-05:00",
+   "d": "USD",
+   "i": 2,
+   "n": "Inscriptions au chômage"
+  },
+  {
+   "t": "2027-01-07T10:00-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "ISM des services"
+  },
+  {
+   "t": "2027-01-08T08:30-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Emploi américain (NFP)"
+  },
+  {
+   "t": "2027-01-13T08:30-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Inflation CPI"
+  },
+  {
+   "t": "2027-01-14T08:30-05:00",
+   "d": "USD",
+   "i": 2,
+   "n": "Prix à la production (PPI)"
+  },
+  {
+   "t": "2027-01-14T08:30-05:00",
+   "d": "USD",
+   "i": 2,
+   "n": "Inscriptions au chômage"
+  },
+  {
+   "t": "2027-01-15T08:30-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Ventes au détail"
+  },
+  {
+   "t": "2027-01-21T08:30-05:00",
+   "d": "USD",
+   "i": 2,
+   "n": "Inscriptions au chômage"
+  },
+  {
+   "t": "2027-01-27T14:00-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Décision de taux de la Fed"
+  },
+  {
+   "t": "2027-01-27T14:30-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Conférence de presse de la Fed"
+  },
+  {
+   "t": "2027-01-28T08:30-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "PIB (1re estimation) et inflation PCE"
+  },
+  {
+   "t": "2027-02-01T10:00-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "ISM manufacturier"
+  },
+  {
+   "t": "2027-02-03T10:00-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "ISM des services"
+  },
+  {
+   "t": "2027-02-04T14:15+01:00",
+   "d": "EUR",
+   "i": 3,
+   "n": "Décision de taux de la BCE"
+  },
+  {
+   "t": "2027-02-04T14:45+01:00",
+   "d": "EUR",
+   "i": 3,
+   "n": "Conférence de presse de la BCE"
+  },
+  {
+   "t": "2027-02-05T08:30-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Emploi américain (NFP)"
+  },
+  {
+   "t": "2027-02-11T08:30-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Inflation CPI"
+  },
+  {
+   "t": "2027-02-12T08:30-05:00",
+   "d": "USD",
+   "i": 2,
+   "n": "Prix à la production (PPI)"
+  },
+  {
+   "t": "2027-02-17T08:30-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Ventes au détail"
+  },
+  {
+   "t": "2027-02-17T14:00-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Compte rendu de la Fed (FOMC)"
+  },
+  {
+   "t": "2027-02-25T08:30-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "PIB (2e estimation) et inflation PCE"
+  },
+  {
+   "t": "2027-03-01T10:00-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "ISM manufacturier"
+  },
+  {
+   "t": "2027-03-03T10:00-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "ISM des services"
+  },
+  {
+   "t": "2027-03-05T08:30-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Emploi américain (NFP)"
+  },
+  {
+   "t": "2027-03-10T08:30-05:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Inflation CPI"
+  },
+  {
+   "t": "2027-03-16T08:30-04:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Ventes au détail"
+  },
+  {
+   "t": "2027-03-17T14:00-04:00",
+   "d": "USD",
+   "i": 3,
+   "n": "Décision de taux de la Fed"
+  },
+  {
+   "t": "2027-03-18T14:15+01:00",
+   "d": "EUR",
+   "i": 3,
+   "n": "Décision de taux de la BCE"
+  }
+ ]
+}
