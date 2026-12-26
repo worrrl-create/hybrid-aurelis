@@ -1,8 +1,8 @@
 {
- "version": 30,
+ "version": 45,
  "date": "2026-12-25",
  "nouveautes": [
-  "Animation du Brain : rendu plus net et plus professionnel",
+  "Animation du Brain redessinée en lignes : le cours devient une courbe, bleue à la hausse et grise à la baisse",
   "Murs d’options : un robot peut les chercher chaque jour à votre place (repère seulement)"
  ],
  "fermes": [
